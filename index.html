@@ -1,0 +1,954 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>暗唱例文 477–860</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:wght@400;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+/* Layout: one column of study cards on cool paper. The 赤シート blank (red block over the key phrase) is the single bold element; everything else stays quiet. */
+:root {
+  --bg: #f5f7fa;
+  --surface: #ffffff;
+  --fg: #1a2130;
+  --muted: #586174;
+  --line: #d9dee7;
+  --soft: #eceff4;
+  --sheet: #d8403a;
+  --mark-bg: #fde6e3;
+  --mark-fg: #b3221c;
+  --weak: #d8403a;
+  --learn: #b4781a;
+  --done: #23855f;
+  --new: #8790a3;
+  --ok-bg: #23855f;
+  --ok-fg: #ffffff;
+  --btn-bg: #1a2130;
+  --btn-fg: #f5f7fa;
+  --ff-jp: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
+  --ff-en: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --ff-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #10141b; --surface: #181e28; --fg: #e8ebf1; --muted: #9aa4b7; --line: #2a3342; --soft: #222a37;
+    --sheet: #d4453f; --mark-bg: #3a1f22; --mark-fg: #ff9d95;
+    --weak: #ff7168; --learn: #e3ad55; --done: #52c795; --new: #7d889e;
+    --ok-bg: #52c795; --ok-fg: #0c1a14; --btn-bg: #e8ebf1; --btn-fg: #10141b;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #10141b; --surface: #181e28; --fg: #e8ebf1; --muted: #9aa4b7; --line: #2a3342; --soft: #222a37;
+  --sheet: #d4453f; --mark-bg: #3a1f22; --mark-fg: #ff9d95;
+  --weak: #ff7168; --learn: #e3ad55; --done: #52c795; --new: #7d889e;
+  --ok-bg: #52c795; --ok-fg: #0c1a14; --btn-bg: #e8ebf1; --btn-fg: #10141b;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--ff-jp);
+  font-size: 16px;
+  line-height: 1.6;
+  padding-block: 20px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+button { font: inherit; color: inherit; cursor: pointer; }
+h1, h2 { margin: 0; font-weight: 700; text-wrap: balance; }
+h1 { font-size: 1.5rem; letter-spacing: 0.02em; line-height: 1.3; }
+h2 { font-size: 1.15rem; }
+p { margin: 0; }
+
+#app { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+.stack { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.tight { gap: 12px; }
+
+.top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; }
+.sub { margin-top: 2px; color: var(--muted); font-size: 0.85rem; }
+.sub b { font-family: var(--ff-mono); font-weight: 500; }
+.tabs { display: flex; gap: 4px; background: var(--soft); padding: 4px; border-radius: 10px; }
+.tab { border: 0; background: transparent; min-height: 40px; padding: 6px 20px; border-radius: 7px; font-weight: 500; color: var(--muted); }
+.tab[aria-selected="true"] { background: var(--surface); color: var(--fg); font-weight: 700; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1); }
+.tab:focus-visible, .small-btn:focus-visible, .btn:focus-visible, summary:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; min-width: 0; }
+.note { color: var(--muted); font-size: 0.85rem; }
+.warn { padding: 10px 14px; border-radius: 10px; background: var(--mark-bg); color: var(--mark-fg); font-size: 0.88rem; }
+
+/* status colours */
+.s-done { --c: var(--done); }
+.s-learn { --c: var(--learn); }
+.s-weak { --c: var(--weak); }
+.s-new { --c: var(--new); }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--c); flex: none; }
+.bar { display: flex; height: 12px; border-radius: 6px; overflow: hidden; background: var(--soft); }
+.bar i { display: block; height: 100%; background: var(--c); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 12px 0; padding: 0; list-style: none; font-size: 0.88rem; }
+.legend li { display: flex; align-items: center; gap: 6px; }
+.legend b { font-family: var(--ff-mono); font-weight: 500; }
+.pill { display: inline-flex; align-items: center; gap: 6px; font-size: 0.75rem; line-height: 1; padding: 4px 9px; border-radius: 999px; background: var(--soft); color: var(--fg); }
+.pill .dot { width: 8px; height: 8px; }
+.pill .wc { font-family: var(--ff-mono); color: var(--muted); }
+
+/* setup form */
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+legend { padding: 0; margin-bottom: 8px; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; color: var(--muted); }
+.opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.opt { position: relative; min-width: 0; }
+.opt input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.opt span { display: flex; flex-direction: column; justify-content: center; min-height: 44px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); font-size: 0.95rem; line-height: 1.35; }
+.opt small { color: var(--muted); font-size: 0.72rem; font-variant-numeric: tabular-nums; }
+.opt input:checked + span { border-color: var(--fg); box-shadow: inset 0 0 0 1px var(--fg); font-weight: 700; }
+.opt input:focus-visible + span { outline: 2px solid var(--fg); outline-offset: 2px; }
+.range { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+input[type="number"], input[type="search"], select, textarea {
+  font: inherit; color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; min-height: 44px; padding: 6px 10px;
+}
+input[type="number"] { width: 6.5rem; font-family: var(--ff-mono); }
+input[type="search"] { flex: 1 1 14rem; min-width: 0; }
+select { max-width: 100%; }
+textarea { width: 100%; min-height: 90px; font-family: var(--ff-mono); font-size: 0.8rem; background: var(--bg); }
+.startrow { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.pool { color: var(--muted); font-size: 0.9rem; }
+.pool b { font-family: var(--ff-mono); font-weight: 500; color: var(--fg); }
+
+.btn { min-height: 52px; padding: 0 28px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); font-weight: 700; font-size: 1rem; }
+.btn.primary { background: var(--btn-bg); color: var(--btn-fg); border-color: var(--btn-bg); }
+.btn.ok { background: var(--ok-bg); color: var(--ok-fg); border-color: var(--ok-bg); }
+.btn.no { background: var(--mark-bg); color: var(--mark-fg); border-color: transparent; }
+.btn.wide { width: 100%; }
+.btn:disabled, .small-btn:disabled { opacity: 0.45; cursor: default; }
+.small-btn { min-height: 40px; padding: 0 14px; border-radius: 9px; border: 1px solid var(--line); background: var(--surface); font-size: 0.9rem; }
+
+details { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+summary { cursor: pointer; padding: 12px 16px; min-height: 48px; display: flex; align-items: center; font-weight: 700; font-size: 0.95rem; }
+.det-body { padding: 0 16px 16px; display: flex; flex-direction: column; gap: 10px; }
+.btnrow { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* quiz */
+.qtop { display: flex; align-items: center; gap: 10px; }
+.count { margin-left: auto; font-family: var(--ff-mono); font-size: 0.95rem; color: var(--muted); }
+.prog { height: 6px; background: var(--soft); border-radius: 3px; overflow: hidden; }
+.prog i { display: block; height: 100%; width: 0; background: var(--fg); transition: width 0.25s; }
+.qcard { min-height: 260px; display: flex; flex-direction: column; gap: 16px; padding: 20px; }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-size: 0.8rem; color: var(--muted); }
+.meta .no { font-family: var(--ff-mono); font-weight: 500; font-size: 0.95rem; color: var(--fg); }
+.q-ja { font-size: clamp(1.2rem, 4.6vw, 1.55rem); line-height: 1.65; font-weight: 500; }
+.ja-sub { color: var(--muted); font-size: 0.98rem; }
+.en { font-family: var(--ff-en); font-size: clamp(1.25rem, 4.8vw, 1.7rem); line-height: 1.55; overflow-wrap: anywhere; }
+.ph { display: flex; align-items: center; min-height: 84px; padding: 16px 18px; border: 1.5px dashed var(--line); border-radius: 10px; color: var(--muted); font-size: 0.9rem; }
+.tools { display: flex; }
+.k { font-weight: 600; border-radius: 3px; padding: 0 0.12em; margin: 0 -0.04em; transition: background 0.15s, color 0.15s; }
+.k.open { background: var(--mark-bg); color: var(--mark-fg); }
+.k.blank { background: var(--sheet); color: transparent; cursor: pointer; user-select: none; -webkit-user-select: none; }
+.actions { display: flex; flex-direction: column; gap: 10px; }
+.ans-actions { display: flex; gap: 12px; }
+.ans-actions .btn { flex: 1; }
+.keys { color: var(--muted); font-size: 0.78rem; text-align: center; }
+@media (pointer: coarse) { .keys { display: none; } }
+
+/* result */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 12px; }
+.stat { padding: 12px 14px; border-radius: 10px; background: var(--soft); }
+.stat b { display: block; font-family: var(--ff-mono); font-weight: 500; font-size: 1.6rem; line-height: 1.3; }
+.stat span { font-size: 0.8rem; color: var(--muted); }
+
+/* list */
+.filters { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.toggles { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.toggles label { display: flex; align-items: center; gap: 8px; min-height: 36px; font-size: 0.9rem; }
+.toggles input { width: 18px; height: 18px; margin: 0; }
+.rows { display: flex; flex-direction: column; }
+.chap { margin: 20px 0 4px; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; color: var(--muted); }
+.row { display: grid; grid-template-columns: 3.2rem minmax(0, 1fr); gap: 0 12px; padding: 12px 2px; border-top: 1px solid var(--line); }
+.row .no { padding-top: 0.35em; font-family: var(--ff-mono); font-size: 0.85rem; color: var(--muted); }
+.row .body { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.row .en { font-size: 1.1rem; }
+.row .ja { color: var(--muted); font-size: 0.92rem; }
+.rmeta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 0.75rem; color: var(--muted); }
+.rows.hide-en .row:not(.pk-en) .en, .rows.hide-ja .row:not(.pk-ja) .ja { position: relative; cursor: pointer; }
+.rows.hide-en .row:not(.pk-en) .en::after, .rows.hide-ja .row:not(.pk-ja) .ja::after { content: ""; position: absolute; inset: 0 -3px; border-radius: 4px; background: var(--sheet); }
+.h-sm { font-size: 1rem; margin-bottom: 4px; }
+.cv { position: relative; cursor: pointer; }
+.cv.hid::after { content: ""; position: absolute; inset: 0 -3px; border-radius: 4px; background: var(--sheet); }
+.srow .k { cursor: pointer; }
+.srow .en { font-size: 1.2rem; }
+.srow .ja { font-size: 0.98rem; }
+.mbtns { display: inline-flex; gap: 6px; align-items: center; }
+.mbtns .small-btn { min-height: 36px; padding: 0 12px; }
+.mbtns b { font-family: var(--ff-mono); font-weight: 500; }
+.mbtns .small-btn.has { border-color: var(--weak); color: var(--weak); }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div id="app">
+  <header class="top" id="hdr">
+    <div>
+      <h1>暗唱例文集</h1>
+      <p class="sub">No.477–860 ・ p.36–63 ・ 全<b id="total">384</b>問</p>
+    </div>
+    <div class="tabs" id="tabs" role="tablist" aria-label="表示の切り替え">
+      <button class="tab" type="button" role="tab" data-tab="study" aria-selected="true">出題</button>
+      <button class="tab" type="button" role="tab" data-tab="sheet" aria-selected="false">シート</button>
+      <button class="tab" type="button" role="tab" data-tab="list" aria-selected="false">一覧</button>
+    </div>
+  </header>
+
+  <div class="warn" id="warn" hidden>この画面では記録を保存できないことがあります。ページ下の「記録のバックアップ」でコピーしておくと、あとから復元できます。</div>
+
+  <main>
+    <section id="v-study" class="stack">
+      <div class="card">
+        <div class="bar" id="bar" role="img" aria-label="暗記の進み具合"></div>
+        <ul class="legend" id="legend"></ul>
+        <p class="note">「あってた」を3回続けると定着します。「まちがえた」は苦手に戻り、その回のうちにもう一度出ます。</p>
+      </div>
+
+      <form id="setup" class="card stack" autocomplete="off">
+        <fieldset><legend>出題形式</legend><div class="opts" id="o-mode"></div></fieldset>
+        <fieldset><legend>章</legend><div class="opts" id="o-chap"></div></fieldset>
+        <fieldset>
+          <legend>番号の範囲</legend>
+          <div class="range">
+            <input type="number" id="n-from" name="from" inputmode="numeric" aria-label="はじめの番号">
+            <span>から</span>
+            <input type="number" id="n-to" name="to" inputmode="numeric" aria-label="おわりの番号">
+            <span>まで</span>
+          </div>
+          <p class="note" style="margin-top:6px">章と番号の範囲、両方に当てはまる例文が出ます。</p>
+        </fieldset>
+        <fieldset><legend>対象</legend><div class="opts" id="o-target"></div></fieldset>
+        <fieldset><legend>出題順</legend><div class="opts" id="o-order"></div></fieldset>
+        <fieldset><legend>出題数</legend><div class="opts" id="o-count"></div></fieldset>
+        <div class="startrow">
+          <p class="pool" id="pool"></p>
+          <button class="btn primary" id="start" type="submit">はじめる</button>
+        </div>
+        <button class="btn wide" id="start-new" type="button">まだ出していない問題を出す</button>
+      </form>
+
+      <details>
+        <summary>記録のバックアップ</summary>
+        <div class="det-body">
+          <p class="note">記録はこの端末のこのブラウザにだけ保存されます。端末を替えるときや、ブラウザのデータを消す前に、コピーして取っておくと復元できます。</p>
+          <textarea id="bk-text" aria-label="記録のデータ" placeholder="復元するときは、コピーした記録をここに貼り付けます"></textarea>
+          <div class="btnrow">
+            <button class="small-btn" type="button" id="bk-copy">記録をコピー</button>
+            <button class="small-btn" type="button" id="bk-restore">貼り付けた記録で復元</button>
+            <button class="small-btn" type="button" id="bk-clear">記録を消す</button>
+          </div>
+          <p class="note" id="bk-msg" role="status"></p>
+        </div>
+      </details>
+    </section>
+
+    <section id="v-quiz" class="stack" hidden>
+      <div class="qtop">
+        <button class="small-btn" id="q-end" type="button">終了</button>
+        <button class="small-btn" id="q-undo" type="button">ひとつ戻す</button>
+        <span class="count" id="q-count"></span>
+      </div>
+      <div class="prog" aria-hidden="true"><i id="q-prog"></i></div>
+      <article class="card qcard">
+        <div class="meta" id="q-meta"></div>
+        <div class="stack tight" id="q-main"></div>
+      </article>
+      <div class="actions">
+        <button class="btn primary wide" id="q-reveal" type="button">答えを見る</button>
+        <div class="ans-actions" id="q-judge" hidden>
+          <button class="btn no" id="q-no" type="button">まちがえた</button>
+          <button class="btn ok" id="q-ok" type="button">あってた</button>
+        </div>
+        <p class="keys">Space で答え、← まちがえた、→ あってた</p>
+      </div>
+    </section>
+
+    <section id="v-result" class="stack" hidden>
+      <div class="card stack tight">
+        <h2>この回の結果</h2>
+        <div class="stats" id="r-stats"></div>
+      </div>
+      <div class="card" id="r-missed-card">
+        <h2 class="h-sm">一回目でまちがえた例文</h2>
+        <div class="rows" id="r-missed"></div>
+      </div>
+      <div class="startrow">
+        <button class="btn" id="r-back" type="button">出題設定にもどる</button>
+        <button class="btn primary" id="r-retry" type="button">まちがえたものをもう一度</button>
+      </div>
+    </section>
+
+    <section id="v-sheet" class="stack" hidden>
+      <div class="card stack tight">
+        <fieldset><legend>かくすところ</legend><div class="opts" id="s-mode"></div></fieldset>
+        <div class="filters">
+          <select id="s-chap" aria-label="章を選ぶ"></select>
+          <div class="range">
+            <input type="number" id="s-from" inputmode="numeric" aria-label="はじめの番号">
+            <span>〜</span>
+            <input type="number" id="s-to" inputmode="numeric" aria-label="おわりの番号">
+          </div>
+        </div>
+        <div class="filters">
+          <select id="s-order" aria-label="並び順">
+            <option value="num">番号順</option>
+            <option value="miss">ミスの多い順</option>
+          </select>
+          <label class="toggles"><span style="display:flex;align-items:center;gap:8px;min-height:36px;font-size:0.9rem"><input type="checkbox" id="s-only" style="width:18px;height:18px;margin:0">ミスのある例文だけ</span></label>
+        </div>
+        <div class="btnrow">
+          <button class="small-btn" type="button" id="s-hideall">すべてかくす</button>
+          <button class="small-btn" type="button" id="s-showall">すべて見る</button>
+        </div>
+        <p class="note">かくれた部分をタップすると見えます。もう一度タップするとかくれます。思い出せなかったら「ミス」を押すと回数が残ります。</p>
+        <p class="note" id="s-info"></p>
+      </div>
+      <div class="rows" id="s-rows"></div>
+    </section>
+
+    <section id="v-list" class="stack" hidden>
+      <div class="filters">
+        <select id="f-chap" aria-label="章で絞り込む"></select>
+        <input type="search" id="f-q" placeholder="番号・英文・日本語で検索" aria-label="検索">
+      </div>
+      <div class="opts" id="f-stat"></div>
+      <div class="toggles">
+        <label><input type="checkbox" id="t-sheet">赤シート（太字をかくす）</label>
+        <label><input type="checkbox" id="t-en">英文をかくす</label>
+        <label><input type="checkbox" id="t-ja">和訳をかくす</label>
+      </div>
+      <p class="note" id="f-info"></p>
+      <div class="rows" id="rows"></div>
+    </section>
+  </main>
+</div>
+
+<script type="application/json" id="data">{"chapters":[{"id":11,"name":"否定"},{"id":12,"name":"疑問詞・疑問文"},{"id":13,"name":"強調・倒置・省略・話法など"},{"id":14,"name":"名詞"},{"id":15,"name":"形容詞"},{"id":16,"name":"副詞"},{"id":17,"name":"前置詞"},{"id":18,"name":"接続詞"}],"items":[{"n":477,"r":"193(a)","c":11,"en":[["I ",false],["can't",true],[" play the piano.",false]],"ja":"私はピアノが弾けません。"},{"n":478,"r":"193(b)","c":11,"en":[["I ",false],["won't",true],[" let you down.",false]],"ja":"あなたをガッカリはさせないよ。"},{"n":479,"r":"194(a)","c":11,"en":[["Most kids ",false],["don't",true],[" like green peppers.",false]],"ja":"ほとんどの子どもはピーマンが好きではない。"},{"n":480,"r":"194(b)","c":11,"en":[["He ",false],["doesn't",true],[" speak English.",false]],"ja":"彼は英語を話せない。"},{"n":481,"r":"194(c)","c":11,"en":[["He ",false],["didn't",true],[" go to the concert.",false]],"ja":"彼はコンサートには行かなかった。"},{"n":482,"r":"195(a)","c":11,"en":[["I am ",false],["not",true],[" happy.",false]],"ja":"私は幸せではない。"},{"n":483,"r":"195(a)","c":11,"en":[["They ",false],["weren't",true],[" happy.",false]],"ja":"彼らは幸せではなかった。"},{"n":484,"r":"195(b)","c":11,"en":[["Who ate my pudding? — ",false],["Not",true],[" me!",false]],"ja":"私のプリンを食べたのは誰？ — 僕じゃないよ！"},{"n":485,"r":"196(a)","c":11,"en":[["This apartment is ",false],["not",true],[" for rent.",false]],"ja":"このアパートは賃貸用ではありません。"},{"n":486,"r":"196(b)","c":11,"en":[["I was scolded for ",false],["not",true],[" being punctual.",false]],"ja":"私は時間に正確ではないため叱られた。"},{"n":487,"r":"196(c)","c":11,"en":[["They were so happy ",false],["not",true],[" to lose this important match.",false]],"ja":"彼らはこの重要な試合に負けなかったことをとても喜んでいた。"},{"n":488,"r":"196(d)","c":11,"en":[["He'll win ",false],["not",true],[" because he's the better player but because he is stronger mentally.",false]],"ja":"彼が勝つよ。彼のほうが上手な選手だっていうわけじゃなくて、精神的に強いから。"},{"n":489,"r":"196(e)","c":11,"en":[["I ",false],["don't",true],[" really like your new car.",false]],"ja":"君の新しい車、それほど好きではないなあ。"},{"n":490,"r":"197(a1)","c":11,"en":[["I really ",false],["don't",true],[" like your new car.",false]],"ja":"君の新しい車、まったく好きではない。"},{"n":491,"r":"197(a2)","c":11,"en":[["Ken is ",false],["not",true],[" always on time.",false]],"ja":"ケンはいつも時間通りに来るとは限らない。"},{"n":492,"r":"197(b1)","c":11,"en":[["Ken is always ",false],["not",true],[" on time.",false]],"ja":"ケンはいつも時間通りには来ない。"},{"n":493,"r":"197(b2)","c":11,"en":[["I ",false],["don't",true],[" think it's right.",false]],"ja":"私はそれが正しいとは思わない。"},{"n":494,"r":"198(a)","c":11,"en":[["I ",false],["don't",true],[" believe we've met.",false]],"ja":"私たち、お会いしたことはないと思います。"},{"n":495,"r":"198(b)","c":11,"en":[["Do",true],[" you like your school uniform? — Yes, I do. — No, I don't.",false]],"ja":"自分の学校の制服は好きですか？ — 好きです。 — 好きではありません。"},{"n":496,"r":"199(b)","c":11,"en":[["Don't",true],[" you like your school uniform? — Yes, I do. — No, I don't.",false]],"ja":"自分の学校の制服は好きではないの？ — 好きです。 — 好きではありません。"},{"n":497,"r":"200(a)","c":11,"en":[["You're ",false],["not",true],[" leaving me, right? — Of course ",false],["not",true],["!",false]],"ja":"僕と別れたりはしないよね、そうだろ？ — もちろん！"},{"n":498,"r":"200(b)","c":11,"en":[["I ",false],["didn't",true],[" go to work today. — Why ",false],["not",true],["?",false]],"ja":"今日は仕事に行かなかったんだ。 — どうして？"},{"n":499,"r":"201(a)","c":11,"en":[["Did you manage to get tickets for tonight's game? — I'm afraid ",false],["not",true],[".",false]],"ja":"今夜の試合のチケットは何とか手に入った？ — 残念ながら手に入らなかったよ。"},{"n":500,"r":"201(b)","c":11,"en":[["Do you think it will rain tomorrow? — I hope ",false],["not",true],[".",false]],"ja":"明日雨が降ると思う？ — 降らないといいなあ。"},{"n":501,"r":"201(c)","c":11,"en":[["Have you finished your homework yet? — No, ",false],["not yet",true],[".",false]],"ja":"宿題はもう終わらせたの？ — ううん、まだ終えてないんだ。"},{"n":502,"r":"201(d)","c":12,"en":[["The package should arrive by tomorrow. If ",false],["not",true],[", you'll have to wait till Monday.",false]],"ja":"荷物は明日までに届くはずです。そうでなければ、月曜日まで待ってもらわなくてはなりません。"},{"n":503,"r":"202(a)","c":12,"en":[["What",true],[" do you like? — I like hamachi.",false]],"ja":"あなたは何が好きですか。 — ハマチが好きです。"},{"n":504,"r":"202(b)","c":12,"en":[["Who",true],[" did you meet? — I met Hanako.",false]],"ja":"あなたは誰と会いましたか。 — 花子です。"},{"n":505,"r":"202(c)","c":12,"en":[["Which",true],[" do you prefer, coffee or tea? — I prefer tea.",false]],"ja":"コーヒーと紅茶のうちどちらが好きですか。 — 紅茶のほうが好きです。"},{"n":506,"r":"202(d)","c":12,"en":[["Whose",true],[" is this car? — It's my dad's.",false]],"ja":"この車は誰のものですか。 — 父のです。"},{"n":507,"r":"203(a)","c":12,"en":[["When",true],[" do you work out? — I work out every morning.",false]],"ja":"いつ君はトレーニングをしているの？ — 毎朝だよ。"},{"n":508,"r":"203(b)","c":12,"en":[["Where",true],[" do you live? — I live in Urawa.",false]],"ja":"どこに君は住んでいるの？ — 浦和です。"},{"n":509,"r":"203(c)","c":12,"en":[["How",true],[" did you come here? — I came here by car.",false]],"ja":"どうやって君はここに来たの？ — 車で来ました。"},{"n":510,"r":"203(d)","c":12,"en":[["How",true],[" are you doing? — I'm good.",false]],"ja":"調子はどう？ — いいですよ。"},{"n":511,"r":"204(d)","c":12,"en":[["Why",true],[" didn't you come? — Because I had a terrible cold.",false]],"ja":"どうして君は来なかったの？ — ひどい風邪をひいたからだよ。"},{"n":512,"r":"204(a)","c":12,"en":[["What",true],[" are you looking for?",false]],"ja":"あなたは何を探しているの？"},{"n":513,"r":"204(b)","c":12,"en":[["Who",true],[" are you talking to?",false]],"ja":"あなたは誰と話しているの？"},{"n":514,"r":"205(a)","c":12,"en":[["Who",true],[" told you that? — Your little brother did!",false]],"ja":"誰があなたにそんなこと言ったんだよ！ — 君の弟だよ！"},{"n":515,"r":"205(b)","c":12,"en":[["What",true],[" makes you happy? — Studying English does.",false]],"ja":"何があなたを幸せな気持ちにしてくれるの？ — 英語の勉強だよ。"},{"n":516,"r":"206(a)","c":12,"en":[["How old",true],[" are you? — I'm seventeen (years old).",false]],"ja":"あなたは何歳ですか。 — 17（歳）です。"},{"n":517,"r":"206(b)","c":12,"en":[["How tall",true],[" are you? — I'm 170 centimeters.",false]],"ja":"背はどのくらいですか。 — 170センチメートルです。"},{"n":518,"r":"206(c)","c":12,"en":[["How much",true],[" is this? — It's five dollars.",false]],"ja":"これはいくらですか。 — 5ドルです。"},{"n":519,"r":"206(d)","c":12,"en":[["How many books",true],[" do you have? — Too many to count!",false]],"ja":"あなたは本を何冊持っていますか。 — 多すぎて数えられません。"},{"n":520,"r":"206(e)","c":12,"en":[["What kind of music",true],[" do you like? — I like rap music the best.",false]],"ja":"あなたはどんな音楽が好きですか。 — ラップ音楽が一番好きです。"},{"n":521,"r":"206(f)","c":12,"en":[["Whose rollerblades",true],[" are those? — They're my brother's.",false]],"ja":"あれは誰のローラーブレードですか。 — 弟のです。"},{"n":522,"r":"207(a)","c":12,"en":[["What do you think",true],[" was the cause of the accident?",false]],"ja":"あなたは何が事故の原因だったと思いますか。"},{"n":523,"r":"208(a)","c":12,"en":[["I went to Estonia. — You went ",false],["where",true],["?",false]],"ja":"私はエストニアに行きました。 — 君はどこに行ったって？"},{"n":524,"r":"208(b)","c":12,"en":[["I bought a loofah. — You bought ",false],["what",true],["?",false]],"ja":"私はルーファ（ヘチマ）を買いました。 — 何を買ったって？"},{"n":525,"r":"208(c)","c":12,"en":[["I've been a vegetarian for 20 years. — You've been a vegetarian ",false],["for how long",true],["?",false]],"ja":"私はもう20年もベジタリアン（菜食主義者）です。 — 何年ベジタリアンだって？"},{"n":526,"r":"209(a)","c":12,"en":[["Can't",true],[" you find a job?",false]],"ja":"あなたは仕事を見つけられないの？"},{"n":527,"r":"209(b)","c":12,"en":[["Don't",true],[" you love me?",false]],"ja":"あなたは私のことを愛してないの？"},{"n":528,"r":"209(c)","c":12,"en":[["Isn't",true],[" this exciting?",false]],"ja":"これってワクワクしない？"},{"n":529,"r":"210(a)","c":13,"en":[["You speak English, ",false],["don't you",true],["?",false]],"ja":"君は英語を話すよね？"},{"n":530,"r":"210(b)","c":13,"en":[["Lucy doesn't like him, ",false],["does she",true],["?",false]],"ja":"ルーシーは彼のことを好きじゃないよね？"},{"n":531,"r":"210(c)","c":13,"en":[["You've been to Hawaii, ",false],["haven't you",true],["?",false]],"ja":"君はハワイに行ったことがあるよね？"},{"n":532,"r":"210(d)","c":13,"en":[["It's a beautiful day, ",false],["isn't it",true],["?",false]],"ja":"すばらしい天気ですね。"},{"n":533,"r":"211(a)","c":13,"en":[["I can give you a ride if you like. — Oh, ",false],["can you",true],["? That would be great!",false]],"ja":"よかったら、車であなたを送りますよ。 — え、そうですか？ そうしてくれたらありがたいです！"},{"n":534,"r":"211(b)","c":13,"en":[["I'm a bit nervous. — Oh, ",false],["are you",true],["?",false]],"ja":"私はちょっと緊張しています。 — え、そうなの？"},{"n":535,"r":"212(a)","c":13,"en":[["Do",true],[" help yourself to tea or coffee.",false]],"ja":"どうぞご自由に紅茶やコーヒーをお召し上がりください。"},{"n":536,"r":"213(a)","c":13,"en":[["What ",false],["on earth",true],[" is that?",false]],"ja":"いったい全体あれは何？"},{"n":537,"r":"213(b)","c":13,"en":[["What ",false],["in the world",true],[" are you doing here?",false]],"ja":"あなたはここでいったい何をしているの？"},{"n":538,"r":"214(a)","c":13,"en":[["She doesn't eat any meat ",false],["at all",true],[".",false]],"ja":"彼女は肉をまったく食べない。"},{"n":539,"r":"214(b)","c":13,"en":[["I'm ",false],["not in the least",true],[" interested in action movies.",false]],"ja":"私はアクション映画には少しも興味がない。"},{"n":540,"r":"214(c)","c":13,"en":[["He is ",false],["not",true],[" lazy ",false],["by any means",true],[".",false]],"ja":"彼は決して怠け者ではない。"},{"n":541,"r":"215","c":13,"en":[["I've heard that excuse ",false],["again and again",true],[".",false]],"ja":"その言い訳は何度も聞いた。"},{"n":542,"r":"216","c":13,"en":[["All you have to do is",true],[" pour in boiling water and wait three minutes.",false]],"ja":"熱湯を注いで3分待つだけでいい。"},{"n":543,"r":"217(a)","c":13,"en":[["Am I",true],[" glad to see you!",false]],"ja":"会えてよかった！"},{"n":544,"r":"217(b)","c":13,"en":[["I love banana pancakes. — ",false],["So do I",true],["!",false]],"ja":"私はバナナパンケーキが大好きです。 — 私もだよ！"},{"n":545,"r":"217(c)","c":13,"en":[["I haven't seen his latest movie yet. — ",false],["Neither[Nor] have I",true],[".",false]],"ja":"私はまだ彼の最新映画を見ていません。 — 私もです（見ていません）。"},{"n":546,"r":"218(a)","c":13,"en":[["Never ",false],["have I",true],[" tasted such delicious sushi!",false]],"ja":"こんなおいしいお寿司を私は食べたことがない！"},{"n":547,"r":"218(b)","c":13,"en":[["Little ",false],["did I",true],[" know how much time this homework would take.",false]],"ja":"この宿題がどれほど時間がかかるかなんてまったくわからなかったよ。"},{"n":548,"r":"218(c)","c":13,"en":[["No sooner ",false],["had we",true],[" started the barbecue than it began to rain.",false]],"ja":"バーベキューを始めるとすぐに雨が降り始めるんだものな！"},{"n":549,"r":"219(a)","c":13,"en":[["Yesterday",true],[" we had our school festival. I'll never forget it!",false]],"ja":"昨日は私たちの学園祭だったんだ。絶対忘れないよ！"},{"n":550,"r":"219(b)","c":13,"en":[["At math",true],[" I'm hopeless, but ",false],["at English",true],[" I'm top of the class.",false]],"ja":"私、数学はお手上げだけど、英語はクラストップだよ。"},{"n":551,"r":"220(a)","c":13,"en":[["It was",true],[" my little sister ",false],["that",true],[" stepped on the cat yesterday.",false]],"ja":"昨日ネコふんじゃったのは、私の妹なんだよ。"},{"n":552,"r":"221(a)","c":13,"en":[["What",true],[" a nice camera you have!",false]],"ja":"君はなんですてきなカメラを持っているのだろう！"},{"n":553,"r":"221(b)","c":13,"en":[["How",true],[" fast he runs!",false]],"ja":"彼はなんて速く走るのだろう！"},{"n":554,"r":"222(a)","c":13,"en":[["My laptop is broken, so I need to buy ",false],["a new one",true],[".",false]],"ja":"私のノートパソコンは壊れているから、新しいのを買わなくては。"},{"n":555,"r":"222(b)","c":13,"en":[["My older son hardly ever watches TV, but my younger son always ",false],["does",true],[".",false]],"ja":"私の長男はほとんどテレビを見ないけど、次男のほうはいつだって見てるんだよ。"},{"n":556,"r":"223(a)","c":13,"en":[["Who will",true],[" take us to the airport? — My older brother ",false],["will",true],[".",false]],"ja":"誰が私たちを空港に連れていってくれるの？ — 僕の兄だよ。"},{"n":557,"r":"223(b)","c":13,"en":[["I've decided to study abroad next year, and my best friend ",false],["has",true],[", too.",false]],"ja":"私は来年留学することに決めたんだ。私の親友もだよ。"},{"n":558,"r":"224(a)","c":13,"en":[["Ms. Murphy, ",false],["the school nurse",true],[", will take good care of you.",false]],"ja":"保健室の先生のマーフィー先生が、君の面倒をちゃんとみてくださるよ。"},{"n":559,"r":"224(b)","c":13,"en":[["We heard a rumor ",false],["that she was going to quit her job",true],[".",false]],"ja":"彼女が仕事を辞めるといううわさを私たちは聞いた。"},{"n":560,"r":"225(a)","c":13,"en":[["She was leaving, ",false],["it turned out",true],[", to go back to her hometown.",false]],"ja":"彼女は故郷に帰るために辞めるということがわかった。"},{"n":561,"r":"226(a)","c":13,"en":[["She said to me, \"I love you.\"",false]],"ja":"彼女は「あなたが好きです」と僕に言った。"},{"n":562,"r":"226(b)","c":13,"en":[["She told me she loved me.",false]],"ja":"彼女は僕が好きだって言ってたよ。"},{"n":563,"r":"227(a)","c":13,"en":[["He said, \"It's rainy.\"",false]],"ja":"彼は「雨が降っている」と言った。"},{"n":564,"r":"227(a')","c":13,"en":[["He said it ",false],["was",true],[" rainy.",false]],"ja":"彼は、雨が降っていると言った。"},{"n":565,"r":"227(b)","c":13,"en":[["He said, \"It will be rainy.\"",false]],"ja":"彼は「雨になるだろう」と言った。"},{"n":566,"r":"227(b')","c":13,"en":[["He said it ",false],["would be",true],[" rainy.",false]],"ja":"彼は、雨になるだろうと言った。"},{"n":567,"r":"227(c)","c":13,"en":[["He said, \"It was rainy.\"",false]],"ja":"彼は「雨だった」と言った。"},{"n":568,"r":"227(c')","c":13,"en":[["He said it ",false],["had been",true],[" rainy.",false]],"ja":"彼は、雨だったと言った。"},{"n":569,"r":"228(a)","c":13,"en":[["My dad said, \"I'll lend you the money.\"",false]],"ja":"父は「君にお金を貸してあげるよ」と言った。"},{"n":570,"r":"228(a')","c":13,"en":[["My dad said ",false],["he would lend me",true],[" the money.",false]],"ja":"父は、私にお金を貸してくれると言った。"},{"n":571,"r":"229(a)","c":13,"en":[["My brother called from Paris and said, \"I'm leaving here tomorrow.\"",false]],"ja":"兄はパリから電話をかけてきて「ここを明日出発するよ」って言いました。"},{"n":572,"r":"229(a')","c":13,"en":[["My brother called from Paris and said he was leaving ",false],["there the next day",true],[".",false]],"ja":"兄はパリから電話をかけてきて、そこを次の日に出発すると言いました。"},{"n":573,"r":"230(a)","c":13,"en":[["Lucy said, \"I am thrilled.\"",false]],"ja":"ルーシーは「私、わくわくしてるわ」と言った。"},{"n":574,"r":"230(a')","c":13,"en":[["Lucy ",false],["said",true],[" she was thrilled.",false]],"ja":"ルーシーは、自分がわくわくしていると言った。"},{"n":575,"r":"230(b)","c":13,"en":[["Ken said to me, \"I am ready.\"",false]],"ja":"ケンは私に「準備ができたよ」と言った。"},{"n":576,"r":"230(b')","c":13,"en":[["Ken ",false],["told me",true],[" he was ready.",false]],"ja":"ケンは私に、準備ができたと言った。"},{"n":577,"r":"230(c)","c":13,"en":[["She said to me, \"Do you like the movie?\"",false]],"ja":"彼女は私に「その映画は好きですか」と言った。"},{"n":578,"r":"230(c')","c":13,"en":[["She ",false],["asked me",true],[" if[whether] I liked the movie.",false]],"ja":"彼女は私に、その映画が好きかどうかを尋ねた。"},{"n":579,"r":"230(d)","c":13,"en":[["She said to me, \"Where do you live?\"",false]],"ja":"彼女は私に「どこに住んでいるのですか」と言った。"},{"n":580,"r":"230(d')","c":13,"en":[["She ",false],["asked me",true],[" where I lived.",false]],"ja":"彼女は私に、どこに住んでいるのかを尋ねた。"},{"n":581,"r":"230(e)","c":13,"en":[["My mom said to me, \"Be back by ten.\"",false]],"ja":"母は私に「10時までに帰りなさい」と言った。"},{"n":582,"r":"230(e')","c":13,"en":[["My mom ",false],["told me",true],[" to be back by ten.",false]],"ja":"母は私に、10時までに帰るように言った。"},{"n":583,"r":"230(f)","c":14,"en":[["I said, \"Let's try again.\"",false]],"ja":"私は「もう1度やってみよう」と言った。"},{"n":584,"r":"230(f')","c":14,"en":[["I ",false],["suggested",true],[" we (should) try again.",false]],"ja":"私は、もう1度やってみることを提案した。"},{"n":585,"r":"231(a)","c":14,"en":[["I have ",false],["a dog",true],[". I like ",false],["cats",true],[" too.",false]],"ja":"私は犬を飼っている。猫も好きだよ。"},{"n":586,"r":"231(b)","c":14,"en":[["My parents have ",false],["wine",true],[" every weekend.",false]],"ja":"私の両親は毎週末ワインを飲む。"},{"n":587,"r":"232(a)","c":14,"en":[["Could I have ",false],["a cup of",true],[" coffee?",false]],"ja":"コーヒーを1杯いただけますか。"},{"n":588,"r":"232(b)","c":14,"en":[["Two glasses of",true],[" water, please.",false]],"ja":"水を2杯お願いします。"},{"n":589,"r":"232(c)","c":14,"en":[["You ate ",false],["four pieces of",true],[" cake!?",false]],"ja":"あなたはケーキを4つも食べたの！？"},{"n":590,"r":"233(a)","c":14,"en":[["I need six ",false],["volunteers",true],[".",false]],"ja":"私はボランティアが6人必要だ。"},{"n":591,"r":"233(b)","c":14,"en":[["I met two ",false],["girls",true],[" from Florida last night.",false]],"ja":"私は昨晩フロリダ出身の女の子2人に会った。"},{"n":592,"r":"234(a)","c":14,"en":[["He comes from ",false],["a large family",true],[".",false]],"ja":"彼は大家族の出です。"},{"n":593,"r":"234(b)","c":14,"en":[["There are two ",false],["Indian families",true],[" living near us.",false]],"ja":"私たちの近くにインド人が2家族住んでいます。"},{"n":594,"r":"234(c)","c":14,"en":[["My family ",false],["is / are",true],[" into skiing.",false]],"ja":"私の家族はみんなスキーに夢中です。"},{"n":595,"r":"235(a)","c":14,"en":[["The strong",true],[" are lonely.",false]],"ja":"強者は孤独なものだ。"},{"n":596,"r":"235(b)","c":14,"en":[["The rich",true],[" are not always happy.",false]],"ja":"お金持ちがいつも幸せとは限らない。"},{"n":597,"r":"236(a)","c":14,"en":[["Twenty miles",true],[" is a long way to run.",false]],"ja":"20マイルは走るには長い道のりだ。"},{"n":598,"r":"236(b)","c":14,"en":[["Three sandwiches",true],[" is too much for me.",false]],"ja":"サンドイッチ3個は私には多すぎる。"},{"n":599,"r":"237(a)","c":14,"en":[["Do I have to change ",false],["trains",true],[" at Shibuya?",false]],"ja":"渋谷で電車を乗り換えなくてはなりませんか。"},{"n":600,"r":"237(b)","c":14,"en":[["Some people bow while others ",false],["shake hands",true],[".",false]],"ja":"お辞儀をする人もいれば、握手する人もいる。"},{"n":601,"r":"237(c)","c":14,"en":[["I ",false],["made friends",true],[" with Karen.",false]],"ja":"私はカレンと友だちになった。"},{"n":602,"r":"238(a)","c":14,"en":[["Crows",true],[" are very intelligent.",false]],"ja":"カラスはとても知能が高い。"},{"n":603,"r":"238(b)","c":14,"en":[["I like ",false],["coffee",true],[".",false]],"ja":"私はコーヒーが好きです。"},{"n":604,"r":"239(a)","c":14,"en":[["I met a doctor on my flight to England. ",false],["The guy",true],[" was so kind.",false]],"ja":"私はイングランド行きの飛行機でお医者さんに会った。その人はとても親切だった。"},{"n":605,"r":"239(b)","c":14,"en":[["Close ",false],["the door",true],[".",false]],"ja":"ドアを閉めて。"},{"n":606,"r":"239(c)","c":14,"en":[["70% of ",false],["the earth's",true],[" surface is covered by water.",false]],"ja":"地表の70%は水で覆われている。"},{"n":607,"r":"239(d)","c":14,"en":[["The world",true],[" is our classroom.",false]],"ja":"世界が私たちの教室です。"},{"n":608,"r":"240(a)","c":14,"en":[["I'd like ",false],["a chocolate donut",true],[". — Just ",false],["one",true],[", please.",false]],"ja":"チョコレートドーナツをください。 — 1つだけお願いします。"},{"n":609,"r":"240(b)","c":14,"en":[["Karen's got ",false],["a new boyfriend",true],[". He's a really nice guy.",false]],"ja":"カレンに新しいボーイフレンドができたよ。彼はとてもいい人なんだ。"},{"n":610,"r":"240(c)","c":14,"en":[["I need to find ",false],["a part-time job",true],[".",false]],"ja":"私はアルバイトを探す必要がある。"},{"n":611,"r":"240(d)","c":14,"en":[["Mary is ",false],["an artist",true],[".",false]],"ja":"メアリーは芸術家だ。"},{"n":612,"r":"241(a)","c":14,"en":[["There are ",false],["some dogs",true],[" in his garden.",false]],"ja":"彼の家の庭に数匹の犬がいる。"},{"n":613,"r":"241(b)","c":14,"en":[["I need ",false],["some olive oil",true],[" for the salad.",false]],"ja":"サラダにいくらかオリーブオイルが必要だ。"},{"n":614,"r":"242(a)","c":14,"en":[["Choose ",false],["any card",true],[".",false]],"ja":"どのカードでもいいから選んでください。"},{"n":615,"r":"242(b)","c":14,"en":[["Any parent",true],[" would want the best for their child.",false]],"ja":"どんな親でも子どもにできる限りのことをしたいと願うだろう。"},{"n":616,"r":"242(c)","c":14,"en":[["Do you have ",false],["any questions",true],["?",false]],"ja":"何か質問はありますか。"},{"n":617,"r":"242(d)","c":14,"en":[["I don't like ",false],["any sports",true],[".",false]],"ja":"私はどのスポーツも好きではない。"},{"n":618,"r":"242(e)","c":14,"en":[["If you need ",false],["any more information",true],[", just let me know.",false]],"ja":"もし何かもっと情報が必要であれば、知らせてください。"},{"n":619,"r":"243(a)","c":14,"en":[["All the spectators",true],[" were delighted.",false]],"ja":"観客たちはみんな大喜びした。"},{"n":620,"r":"243(b)","c":14,"en":[["All the country",true],[" is excited about the World Cup.",false]],"ja":"国全体がワールドカップにワクワクしている。"},{"n":621,"r":"244(a)","c":14,"en":[["Every participant",true],[" will receive a prize.",false]],"ja":"すべての参加者に賞品が出ます。"},{"n":622,"r":"244(b)","c":14,"en":[["I hope ",false],["every customer",true],[" is satisfied.",false]],"ja":"すべてのお客さまにご満足いただけることを私は願っています。"},{"n":623,"r":"244(c)","c":14,"en":[["Every boy",true],[" has his hero.",false]],"ja":"すべての男の子にはヒーローがいる。"},{"n":624,"r":"245(a)","c":14,"en":[["She had a teacup in ",false],["each",true],[" hand.",false]],"ja":"彼女はそれぞれの手にティーカップを持っていた。"},{"n":625,"r":"246(a)","c":14,"en":[["No problem.",true],[" I'll fix it in ",false],["no time",true],[".",false]],"ja":"だいじょうぶ。私がすぐ直しますよ。"},{"n":626,"r":"246(b)","c":14,"en":[["Nobody",true],[" came to my party!",false]],"ja":"誰も私のパーティーに来なかった！"},{"n":627,"r":"246(c)","c":14,"en":[["I looked everywhere, but I found ",false],["nothing",true],[".",false]],"ja":"私はあらゆる場所を探したが、何も見つからなかった。"},{"n":628,"r":"247(a)","c":14,"en":[["You can have ",false],["both dresses",true],[".",false]],"ja":"両方のドレスを買ってあげます。"},{"n":629,"r":"247(b)","c":14,"en":[["You can have ",false],["either dress",true],[".",false]],"ja":"どちらかのドレスを買ってあげます。"},{"n":630,"r":"247(c)","c":14,"en":[["You can have ",false],["neither dress",true],[".",false]],"ja":"どちらのドレスも買えませんよ。"},{"n":631,"r":"248(a)","c":14,"en":[["I don't have ",false],["many friends",true],[".",false]],"ja":"私にはあまり友人がいない。"},{"n":632,"r":"248(b)","c":14,"en":[["Do you have ",false],["much rain",true],[" in October?",false]],"ja":"10月に雨はたくさん降りますか。"},{"n":633,"r":"248(c)","c":14,"en":[["I have ",false],["a few / few good friends",true],[".",false]],"ja":"私には親友が少しいる／少ししかいない。"},{"n":634,"r":"248(d)","c":14,"en":[["I have ",false],["a little / little money",true],[".",false]],"ja":"私にはお金が少しある／少ししかない。"},{"n":635,"r":"249(a)","c":14,"en":[["Whose is ",false],["that red sports car",true],[" over there?",false]],"ja":"向こうにあるあの赤いスポーツカーは誰のものですか。"},{"n":636,"r":"249(b)","c":14,"en":[["What do you think about ",false],["this bag",true],["?",false]],"ja":"このバッグ、どう思う？"},{"n":637,"r":"249(c)","c":14,"en":[["This",true],[" is a really nice apartment.",false]],"ja":"これは本当にいいアパートだね。"},{"n":638,"r":"249(d)","c":14,"en":[["Didn't you know ",false],["that",true],["?",false]],"ja":"あなたはそれを知らなかったのですか。"},{"n":639,"r":"250(a)","c":14,"en":[["Excuse me. Do you sell batteries? — Yes, but we don't have ",false],["any",true],[" at the moment.",false]],"ja":"すみません。電池ありますか？ — はい、でも今は切らしています。"},{"n":640,"r":"250(b)","c":14,"en":[["How much are these lamps? — ",false],["Each",true],[" costs 25 dollars.",false]],"ja":"これらの照明はいくらですか。 — それぞれ25ドルです。"},{"n":641,"r":"250(c)","c":14,"en":[["I'm looking for pink roses. — I'm afraid we have ",false],["none",true],[".",false]],"ja":"ピンクのバラを探しているのですが。 — あいにく品切れです。"},{"n":642,"r":"250(d)","c":14,"en":[["Which do you want? — I'll take ",false],["both",true],[".",false]],"ja":"どちらをご要望ですか。 — 両方いただきます。"},{"n":643,"r":"250(e)","c":14,"en":[["I have to buy some milk because I don't have ",false],["much",true],[" left in the fridge.",false]],"ja":"ミルクをいくらか買わなくちゃ。冷蔵庫にあまり残っていないから。"},{"n":644,"r":"250(f)","c":14,"en":[["What do you think of these designs? — I like ",false],["this",true],[", but I don't like ",false],["that",true],[".",false]],"ja":"これらのデザインをどう思う？ — これは好きだけど、あれは好きじゃないな。"},{"n":645,"r":"251(a)","c":14,"en":[["I don't like ",false],["any of",true],[" these paintings.",false]],"ja":"私はこれらの絵のどれもが好きではない。"},{"n":646,"r":"251(b)","c":14,"en":[["All of",true],[" the stock in the store has been sold out.",false]],"ja":"その店の在庫はすべて売り切れてしまった。"},{"n":647,"r":"251(c)","c":14,"en":[["None of",true],[" my friends sent me a birthday card.",false]],"ja":"私の友人の誰も私に誕生日カードを送ってくれなかった。"},{"n":648,"r":"251(d)","c":14,"en":[["Neither of",true],[" them can cook.",false]],"ja":"彼らのどちらも料理ができない。"},{"n":649,"r":"252(a)","c":14,"en":[["I want to talk with Liz. Is ",false],["she",true],[" still in the classroom?",false]],"ja":"リズと話したいのですが。彼女はまだ教室にいますか。"},{"n":650,"r":"252(b)","c":14,"en":[["What's that? — ",false],["It's",true],[" a can opener.",false]],"ja":"あれは何ですか。 — 缶切りです。"},{"n":651,"r":"252(c)","c":14,"en":[["Steve and Lee are coming tonight. ",false],["They",true],[" are very interesting guys.",false]],"ja":"スティーブとリーが今晩来ます。彼らはとてもおもしろい人たちですよ。"},{"n":652,"r":"253(a)","c":14,"en":[["We",true],[" are happy.",false]],"ja":"私たちは幸せだ。"},{"n":653,"r":"253(b)","c":14,"en":[["He",true],[" is a dentist.",false]],"ja":"彼は歯科医だ。"},{"n":654,"r":"254(a)","c":14,"en":[["His",true],[" arms are bigger than ",false],["my",true],[" legs!",false]],"ja":"彼の腕は私の脚より太い！"},{"n":655,"r":"254(b)","c":14,"en":[["Every country has ",false],["its own",true],[" traditions and customs.",false]],"ja":"すべての国にはその独自の伝統と慣習がある。"},{"n":656,"r":"254(c)","c":14,"en":[["Your ",false],["mom's",true],[" cherry pie is the best!",false]],"ja":"君のお母さんのチェリーパイは最高だね！"},{"n":657,"r":"255(a)","c":14,"en":[["I know ",false],["him",true],[".",false]],"ja":"私は彼のことを知っている。"},{"n":658,"r":"255(b)","c":14,"en":[["I went fishing with ",false],["them",true],[".",false]],"ja":"私は彼らと釣りに行った。"},{"n":659,"r":"256(a)","c":14,"en":[["Is this your tennis racket? — No, ",false],["mine",true],[" is on the bench.",false]],"ja":"これはあなたのテニスラケットですか。 — いえ、私のはベンチの上にあります。"},{"n":660,"r":"256(b)","c":14,"en":[["Whose bike is that over there? — It's ",false],["Barry's",true],[".",false]],"ja":"あそこにあるのは誰の自転車ですか。 — バリーのものです。"},{"n":661,"r":"257(a)","c":14,"en":[["Helen cut ",false],["herself",true],[" chopping carrots.",false]],"ja":"ヘレンは、ニンジンを切りながら指を切ってしまった。"},{"n":662,"r":"257(b)","c":14,"en":[["He often talks to ",false],["himself",true],[".",false]],"ja":"彼はよくひとりごとを言う。"},{"n":663,"r":"257(c)","c":14,"en":[["I have to do everything ",false],["myself",true],[".",false]],"ja":"私はすべて自分で行わなければならない。"},{"n":664,"r":"258(a)","c":14,"en":[["How did you like the movie? — I liked ",false],["it",true],[" a lot.",false]],"ja":"その映画どうだった？ — とても気に入ったよ。"},{"n":665,"r":"258(b)","c":14,"en":[["I'm really sorry. ",false],["It",true],[" won't happen again.",false]],"ja":"本当にごめんなさい。二度とそんなことがないようにします。"},{"n":666,"r":"259(a)","c":14,"en":[["It's",true],[" dark here.",false]],"ja":"ここ暗いね。"},{"n":667,"r":"259(b)","c":14,"en":[["How's ",false],["it",true],[" going, Chris?",false]],"ja":"クリス、調子はどう？"},{"n":668,"r":"260(a)","c":14,"en":[["It's",true],[" sunny today.",false]],"ja":"今日はいい天気だ。"},{"n":669,"r":"260(b)","c":14,"en":[["It's",true],[" Wednesday today.",false]],"ja":"今日は水曜日だ。"},{"n":670,"r":"260(c)","c":14,"en":[["What time is ",false],["it",true],["? — It's five o'clock now.",false]],"ja":"今何時ですか。 — 5時です。"},{"n":671,"r":"260(d)","c":14,"en":[["It's",true],[" five kilometers from here to the station.",false]],"ja":"ここから駅までは5キロです。"},{"n":672,"r":"261(a)","c":14,"en":[["It",true],[" is difficult to speak English.",false]],"ja":"英語を話すのは難しい。"},{"n":673,"r":"261(b)","c":14,"en":[["It",true],[" takes less than 7 hours to get to Singapore.",false]],"ja":"シンガポールへ行くには7時間もかからない。"},{"n":674,"r":"262(a)","c":14,"en":[["You",true],[" need a visa to travel to India.",false]],"ja":"インドへ旅行するにはビザが必要です。"},{"n":675,"r":"262(b)","c":14,"en":[["We",true],[" shall overcome someday.",false]],"ja":"私たちはいつか勝利するだろう。"},{"n":676,"r":"262(c)","c":14,"en":[["They",true],[" say life begins at 40.",false]],"ja":"人生は40歳から始まると言う。"},{"n":677,"r":"262(d)","c":14,"en":[["People",true],[" always want what they cannot have.",false]],"ja":"人は手に入らないものを常に求めるものだ。"},{"n":678,"r":"262(e)","c":14,"en":[["One",true],[" should be careful in those situations.",false]],"ja":"人はそういった状況では気をつけるべきである。"},{"n":679,"r":"263(a)","c":14,"en":[["My laptop is broken, so I need to buy ",false],["a new one",true],[".",false]],"ja":"私のノートパソコンは壊れているから、新しいのを買わなくては。"},{"n":680,"r":"263(b)","c":14,"en":[["I lost my umbrella, so I bought ",false],["one",true],[".",false]],"ja":"私は傘をなくしたので、（ほかのを）買った。"},{"n":681,"r":"263(c)","c":14,"en":[["Which is your daughter? — ",false],["The one",true],[" with the ponytail.",false]],"ja":"どちらがあなたのお嬢さん？ — ポニーテールの子だよ。"},{"n":682,"r":"263(d)","c":14,"en":[["What kind of movies do you like? — ",false],["Ones",true],[" with good action scenes.",false]],"ja":"どんな映画が好き？ — いいアクションシーンがあるのが好きだよ。"},{"n":683,"r":"264","c":14,"en":[["Mr. Jones",true],[" arrived in ",false],["Tokyo",true],[", ",false],["Japan",true],[" on ",false],["Wednesday",true],[", ",false],["September",true],[" 26th. Japan is a country known for its global companies like ",false],["Sony",true],[", ",false],["Toyota",true],[", ",false],["Nintendo",true],[" and so on. He decided to visit Japan after reading ",false],["Ruth Benedict's",true],[" The Chrysanthemum and the Sword.",false]],"ja":"ジョーンズ氏は9月26日水曜日に日本の東京に到着した。日本はソニー、トヨタ、ニンテンドーなど、さまざまな世界的企業で知られている国である。彼はルース・ベネディクトの『菊と刀』を読んだあと、日本に行くことを決めた。"},{"n":684,"r":"265(a)","c":14,"en":[["He is ",false],["the Steve Jobs",true],[" of Japan.",false]],"ja":"彼は日本のスティーブ・ジョブズだ。"},{"n":685,"r":"265(b)","c":14,"en":[["I bought ",false],["a Toyota",true],[".",false]],"ja":"私はトヨタ車を買った。"},{"n":686,"r":"265(c)","c":14,"en":[["There are ",false],["two Lucys",true],[" in our class.",false]],"ja":"私たちのクラスにはルーシーが2人いる。"},{"n":687,"r":"265(d)","c":14,"en":[["The Nancy",true],[" I know is a nurse.",false]],"ja":"私の知っているナンシーは看護師だ。"},{"n":688,"r":"266(a)","c":15,"en":[["Look at the ",false],["cute",true],[" cat over there.",false]],"ja":"あそこにいるかわいらしい猫を見てごらん。"},{"n":689,"r":"266(b)","c":15,"en":[["This is ",false],["great",true],[" coffee!",false]],"ja":"これはすばらしいコーヒーですね！"},{"n":690,"r":"267(a)","c":15,"en":[["Jeans are ",false],["comfortable",true],[" and ",false],["stylish",true],[" pants.",false]],"ja":"ジーンズは着心地がよく、おしゃれなズボンです。"},{"n":691,"r":"267(b)","c":15,"en":[["Mr. Davis is a ",false],["funny",true],[" but ",false],["strict",true],[" teacher.",false]],"ja":"デイビス先生はおもしろいけれど厳しい先生です。"},{"n":692,"r":"267(c)","c":15,"en":[["Look at that ",false],["beautiful silk",true],[" dress.",false]],"ja":"あのきれいな絹のドレスを見てごらん。"},{"n":693,"r":"268(a)","c":15,"en":[["I have a ",false],["10-year-old",true],[" sister.",false]],"ja":"私には10歳の妹がいます。"},{"n":694,"r":"268(b)","c":15,"en":[["This is a ",false],["once-in-a-life-time",true],[" opportunity.",false]],"ja":"これは一生に一度の機会だよ。"},{"n":695,"r":"269(a)","c":15,"en":[["Lucy is so ",false],["kind",true],[".",false]],"ja":"ルーシーはとても親切です。"},{"n":696,"r":"269(b)","c":15,"en":[["My teacher is ",false],["strict",true],[" but ",false],["fair",true],[".",false]],"ja":"私の先生は厳しいけど公平です。"},{"n":697,"r":"269(c)","c":15,"en":[["I'll make you ",false],["happy",true],[".",false]],"ja":"君を幸せにしてあげるよ。"},{"n":698,"r":"269(d)","c":15,"en":[["I'd like my coffee ",false],["black",true],[".",false]],"ja":"コーヒーはブラックでお願いします。"},{"n":699,"r":"270(a)","c":15,"en":[["I've never met anyone ",false],["so rude",true],[".",false]],"ja":"私はこんなに失礼な人に会ったことがない。"},{"n":700,"r":"270(b)","c":15,"en":[["There is something ",false],["mysterious",true],[" about him.",false]],"ja":"彼には何かミステリアスなところがある。"},{"n":701,"r":"270(b)","c":15,"en":[["I've tried everything ",false],["possible",true],[".",false]],"ja":"できることは全部やったよ。"},{"n":702,"r":"270(c)","c":15,"en":[["This is the worst scenario ",false],["imaginable",true],[".",false]],"ja":"これは考えうる最悪のシナリオだ。"},{"n":703,"r":"270(d)","c":15,"en":[["I was given a bag ",false],["full of candies",true],["!",false]],"ja":"お菓子でいっぱいの袋をもらったよ！"},{"n":704,"r":"270(e)","c":15,"en":[["That building is 150 meters ",false],["high",true],[" and 35 meters ",false],["wide",true],[".",false]],"ja":"あのビルは高さ150メートル、幅35メートルです。"},{"n":705,"r":"271(a)","c":15,"en":[["The Great Seto Bridge is 13.1 kilometers ",false],["long",true],[".",false]],"ja":"瀬戸大橋は長さ13.1kmです。"},{"n":706,"r":"271(b)","c":15,"en":[["You have to be 17 years ",false],["old",true],[" to drive a car in the U.K.",false]],"ja":"イギリスでは車を運転するには、17歳でなくてはならない。"},{"n":707,"r":"271(c)","c":15,"en":[["We have to do everything to prevent ",false],["animal",true],[" abuse.",false]],"ja":"動物虐待を防ぐためにわれわれはあらゆることをしなければならない。"},{"n":708,"r":"272(a)","c":15,"en":[["There are many ",false],["English-speaking",true],[" countries.",false]],"ja":"英語を話す国がたくさんある。"},{"n":709,"r":"272(b)(c)","c":15,"en":[["Written",true],[" English is sometimes different from ",false],["spoken",true],[" English.",false]],"ja":"英語の書きことばは話しことばとときどき異なる。"},{"n":710,"r":"273(a)","c":16,"en":[["I walked my dog ",false],["yesterday",true],[".",false]],"ja":"昨日私は犬を散歩に連れていったよ。"},{"n":711,"r":"273(b)","c":16,"en":[["We had a party ",false],["last night",true],[".",false]],"ja":"私たち昨日の夜パーティーをしたんだ。"},{"n":712,"r":"273(c)","c":16,"en":[["Wake me up ",false],["at 6:30",true],[", Mom.",false]],"ja":"お母さん、6時30分に起こしてね。"},{"n":713,"r":"274(a)","c":16,"en":[["Strange things happened ",false],["here",true],[".",false]],"ja":"ここで奇妙なことが起こったんだよ。"},{"n":714,"r":"274(b)","c":16,"en":[["Many people were waiting ",false],["at the bus stop",true],[".",false]],"ja":"たくさんの人々がバス停で待っていた。"},{"n":715,"r":"275(a)","c":16,"en":[["Walk ",false],["quietly",true],[".",false]],"ja":"静かに歩きなさい。"},{"n":716,"r":"275(b)","c":16,"en":[["We ran ",false],["really fast",true],[" and just managed to catch the last train.",false]],"ja":"私たちは本当に速く走って、ギリギリ終電に間に合った。"},{"n":717,"r":"275(c)","c":16,"en":[["I beat my best time ",false],["by 0.8 seconds",true],[".",false]],"ja":"私は自己ベストを0.8秒上回った。"},{"n":718,"r":"276(a)","c":16,"en":[["They argued ",false],["bitterly in the restaurant last night",true],[".",false]],"ja":"彼らは昨晩レストランで激しく口論しました。"},{"n":719,"r":"276(b)","c":16,"en":[["The barbecue will start ",false],["around one o'clock tomorrow",true],[".",false]],"ja":"バーベキューは明日のだいたい1時からです。"},{"n":720,"r":"276(c)","c":16,"en":[["I met her ",false],["at a café in Ginza",true],[".",false]],"ja":"私は彼女とは銀座のカフェで会いました。"},{"n":721,"r":"277(a)","c":16,"en":[["His English is ",false],["surprisingly",true],[" good.",false]],"ja":"彼の英語は驚くほどいい。"},{"n":722,"r":"277(b)","c":16,"en":[["I ate a chocolate parfait ",false],["just because",true],[" I wanted to!",false]],"ja":"私はただ食べたかったからチョコレートパフェを食べたのよ！"},{"n":723,"r":"277(c)","c":16,"en":[["I was bad-mouthing my dad and he was standing ",false],["right",true],[" behind me!",false]],"ja":"お父さんの悪口を言っていたら、本人が私のすぐ後ろに立っていたのよ！"},{"n":724,"r":"277(d)","c":16,"en":[["You can use smartphones ",false],["only",true],[" in this area.",false]],"ja":"スマートフォンはこのエリアでしか使えません。"},{"n":725,"r":"278(a)","c":16,"en":[["He ",false],["almost[nearly]",true],[" missed his flight.",false]],"ja":"彼はほとんど飛行機に乗り遅れるところだった。"},{"n":726,"r":"278(b)","c":16,"en":[["I ",false],["kind of",true],[" like it.",false]],"ja":"なんとなく好きですよ。"},{"n":727,"r":"278(c)","c":16,"en":[["Tom ",false],["hardly",true],[" slept last night.",false]],"ja":"トムは昨夜ほとんど寝ていなかった。"},{"n":728,"r":"279(a)","c":16,"en":[["The noise is ",false],["so",true],[" annoying.",false]],"ja":"騒音が、とってもうっとうしい。"},{"n":729,"r":"279(b)","c":16,"en":[["That is ",false],["totally",true],[" out of the question.",false]],"ja":"それはまったく問題外ですね。"},{"n":730,"r":"280(a)","c":16,"en":[["I ",false],["usually",true],[" get up around seven.",false]],"ja":"私は普段7時ぐらいに起きる。"},{"n":731,"r":"280(b)","c":16,"en":[["They are ",false],["always",true],[" together, everywhere they go.",false]],"ja":"どこに行こうが、彼らはいつも一緒だよ。"},{"n":732,"r":"280(c)","c":16,"en":[["We ",false],["often",true],[" go out to eat on Friday.",false]],"ja":"私たちはよく金曜日に外食する。"},{"n":733,"r":"280(d)","c":16,"en":[["She ",false],["rarely[hardly ever / seldom]",true],[" makes the same mistake twice.",false]],"ja":"彼女が同じ間違いを2回することはめったにない。"},{"n":734,"r":"280(e)","c":16,"en":[["She ",false],["never",true],[" returns my calls.",false]],"ja":"彼女は決して折り返しの電話をくれない。"},{"n":735,"r":"281(a)","c":16,"en":[["We will ",false],["definitely",true],[" make it on time.",false]],"ja":"私たちは絶対時間に間に合うよ。"},{"n":736,"r":"282(a)","c":16,"en":[["Happily",true],[", no one was injured.",false]],"ja":"幸運なことに、誰もケガしなかった。"},{"n":737,"r":"282(b)","c":16,"en":[["Clearly",true],[", I cannot handle this situation alone.",false]],"ja":"明らかに、私だけではこの状況はどうにもならない。"},{"n":738,"r":"283(a)","c":16,"en":[["As far as I know",true],[", John is the only one with a key to the safe.",false]],"ja":"僕の知る限り、金庫の鍵を持ってるのはジョンだけだよ。"},{"n":739,"r":"283(b)","c":16,"en":[["Honestly",true],[", I have no idea where she went.",false]],"ja":"正直なところ、彼女がどこに行ったのか私にはわかりません。"},{"n":740,"r":"284(a)","c":17,"en":[["There's an apple ",false],["on the table",true],[".",false]],"ja":"リンゴが1つそのテーブルの上にある。"},{"n":741,"r":"284(b)","c":17,"en":[["Come and have some fun ",false],["with us",true],[".",false]],"ja":"こっちに来て私たちと一緒に楽しみましょう。"},{"n":742,"r":"285(a)","c":17,"en":[["There are a lot of Americans in Japan.",false]],"ja":"日本にはたくさんのアメリカ人がいる。"},{"n":743,"r":"285(b)","c":17,"en":[["I can't sleep ",false],["at night",true],[".",false]],"ja":"私は夜、眠れない。"},{"n":744,"r":"285(c)","c":17,"en":[["The hurricane is ",false],["going towards",true],[" New Orleans.",false]],"ja":"そのハリケーンはニューオリンズに向かっている。"},{"n":745,"r":"285(d)","c":17,"en":[["All the students",true],[" in my class enjoyed the school festival.",false]],"ja":"私のクラスの全生徒が学園祭を楽しんだ。"},{"n":746,"r":"286(a)","c":17,"en":[["Our situation went ",false],["from",true],[" bad ",false],["to",true],[" worse.",false]],"ja":"我々の状況はさらに悪化した。"},{"n":747,"r":"286(b)","c":17,"en":[["He lived in Paris ",false],["until[till]",true],[" quite recently.",false]],"ja":"彼はかなり最近までパリに住んでいた。"},{"n":748,"r":"286(c)","c":17,"en":[["The cat came out ",false],["from",true],[" under the sofa.",false]],"ja":"その猫はソファの下から出てきた。"},{"n":749,"r":"286(d)","c":17,"en":[["She insulted me ",false],["by",true],[" calling me a liar.",false]],"ja":"彼女は私をうそつきと呼んで侮辱した。"},{"n":750,"r":"286(e)","c":17,"en":[["Your success depends ",false],["on",true],[" how you make decisions.",false]],"ja":"あなたの成功はどのように決断するかにかかっている。"},{"n":751,"r":"286(f)","c":17,"en":[["Humans are different from other animals ",false],["in",true],[" that they use fire.",false]],"ja":"人間は火を使うという点において、ほかの動物と異なる。"},{"n":752,"r":"287(a)","c":17,"en":[["I weigh ",false],["about",true],[" 58 kilos.",false]],"ja":"私の体重は約58キロです。"},{"n":753,"r":"287(b)","c":17,"en":[["He gave a talk ",false],["about",true],[" cats.",false]],"ja":"彼は猫についての話をした。"},{"n":754,"r":"287(c)","c":17,"en":[["Mt. Fuji rises 3,776 meters ",false],["above",true],[" sea level.",false]],"ja":"富士山は海抜3,776メートルの高さがある。"},{"n":755,"r":"288(a)","c":17,"en":[["They swam ",false],["across",true],[" the river.",false]],"ja":"彼らは川を泳いで渡った。"},{"n":756,"r":"289(a)","c":17,"en":[["I rode my motorcycle ",false],["across",true],[" South America.",false]],"ja":"私は南アメリカ中をバイクで走った。"},{"n":757,"r":"289(c)","c":17,"en":[["The police are ",false],["after",true],[" him.",false]],"ja":"警察が彼を追いかけている。"},{"n":758,"r":"290(a)","c":17,"en":[["How about going to a bookshop ",false],["after",true],[" class?",false]],"ja":"授業のあとで書店に行くというのはどうですか。"},{"n":759,"r":"290(c)","c":17,"en":[["This is a painting ",false],["after",true],[" Picasso.",false]],"ja":"これはピカソを模倣した絵です。"},{"n":760,"r":"290(e)","c":17,"en":[["He tripped and hit his head ",false],["against",true],[" a desk.",false]],"ja":"彼は、つまずいて机に頭をぶつけた。"},{"n":761,"r":"291(a)","c":17,"en":[["He's been ",false],["against",true],[" me from the moment we met.",false]],"ja":"彼は最初に出会ったときからずっと私に反抗している。"},{"n":762,"r":"291(b)","c":17,"en":[["We have to save money ",false],["against",true],[" a rainy day.",false]],"ja":"私たちは、まさかのときに備えてお金を貯めておかなくてはならない。"},{"n":763,"r":"291(d)","c":17,"en":[["I took my dog for a walk ",false],["along",true],[" the beach.",false]],"ja":"私は海岸沿いに犬を散歩に連れていった。"},{"n":764,"r":"292(a)","c":17,"en":[["It'll be tough to find her ",false],["among",true],[" all these people.",false]],"ja":"この人たちすべての中で彼女を見つけるのは大変だろう。"},{"n":765,"r":"293(a)","c":17,"en":[["Talk ",false],["among",true],[" yourselves until I get back.",false]],"ja":"私が戻ってくるまで、あなたたちの間で話し合っててください。"},{"n":766,"r":"293(b)","c":17,"en":[["We sat ",false],["around",true],[" the table and talked.",false]],"ja":"私たちはテーブルのまわりに座って話し合った。"},{"n":767,"r":"294(a)","c":17,"en":[["We got back ",false],["around",true],[" midnight.",false]],"ja":"私たちはおよそ夜中の12時に帰った。"},{"n":768,"r":"294(b)","c":17,"en":[["My favorite band is playing ",false],["at",true],[" the Budokan next week.",false]],"ja":"私の大好きなバンドが来週、武道館で演奏することになっている。"},{"n":769,"r":"295(a)","c":17,"en":[["I often go jogging ",false],["before",true],[" breakfast.",false]],"ja":"私は朝食の前によくジョギングをしに行く。"},{"n":770,"r":"296(a)","c":17,"en":[["My cat loves to hide ",false],["behind",true],[" the curtains.",false]],"ja":"私の猫はカーテンの後ろに隠れるのが大好きだ。"},{"n":771,"r":"297(a)","c":17,"en":[["The bus runs ",false],["between",true],[" Sendai and Tokyo.",false]],"ja":"そのバスは仙台と東京の間を運行している。"},{"n":772,"r":"298(a)","c":17,"en":[["Let's share the responsibility ",false],["between",true],[" the six of us.",false]],"ja":"私たち6人で責任を分担しましょう。"},{"n":773,"r":"298(b)","c":17,"en":[["The ship disappeared ",false],["beyond",true],[" the horizon.",false]],"ja":"その船は水平線の向こうに消えた。"},{"n":774,"r":"299(a)","c":17,"en":[["I know a great bookshop ",false],["by",true],[" my school.",false]],"ja":"私の学校の近くにすごくいい書店を知っています。"},{"n":775,"r":"300(a)","c":17,"en":[["I go to school ",false],["by",true],[" bicycle.",false]],"ja":"私は自転車で学校に通っています。"},{"n":776,"r":"300(b)","c":17,"en":[["Ken was attacked ",false],["by",true],[" a dog.",false]],"ja":"ケンは犬に襲われた。"},{"n":777,"r":"300(f)","c":17,"en":[["I need to finish this report ",false],["by",true],[" 11:00.",false]],"ja":"私は11時までにこのレポートを終えなければならない。"},{"n":778,"r":"301(g)","c":17,"en":[["I had a part-time job ",false],["during",true],[" the holidays.",false]],"ja":"私は休み中にアルバイトをした。"},{"n":779,"r":"302(a)","c":17,"en":[["These chocolates are ",false],["for",true],[" you.",false]],"ja":"これらのチョコはあなたにです。"},{"n":780,"r":"302(a)","c":17,"en":[["This is a special knife ",false],["for",true],[" making sashimi.",false]],"ja":"これは刺身用の特別な包丁なんですよ。"},{"n":781,"r":"302(b)","c":17,"en":[["I'm looking ",false],["for",true],[" my car keys.",false]],"ja":"私は車の鍵を探している。"},{"n":782,"r":"302(c)","c":17,"en":[["I jumped ",false],["for",true],[" joy when I passed the entrance exam.",false]],"ja":"私は入試に合格したとき、喜びで飛び上がった。"},{"n":783,"r":"302(e)","c":17,"en":[["Are you ",false],["for",true],[" or against the plan?",false]],"ja":"あなたはこの計画に賛成ですか、それとも反対ですか。"},{"n":784,"r":"302(g)","c":17,"en":[["He is small ",false],["for",true],[" a basketball player.",false]],"ja":"彼はバスケットボール選手としては小柄だ。"},{"n":785,"r":"302(h)","c":17,"en":[["Our flight leaves ",false],["from",true],[" Terminal 2.",false]],"ja":"私たちの航空便はターミナル2から出る。"},{"n":786,"r":"303(a)","c":17,"en":[["Japanese rice is different ",false],["from",true],[" Thai rice.",false]],"ja":"日本米はタイ米とは違う。"},{"n":787,"r":"303(f)","c":17,"en":[["There's ice cream ",false],["in",true],[" the fridge.",false]],"ja":"アイスクリームが冷蔵庫の中にある。"},{"n":788,"r":"304(a)","c":17,"en":[["I'll be back ",false],["in",true],[" 10 minutes.",false]],"ja":"私は10分後に戻ります。"},{"n":789,"r":"304(h)","c":17,"en":[["A bird flew ",false],["into",true],[" the coffee shop.",false]],"ja":"1羽の鳥が喫茶店の中に飛び込んだ。"},{"n":790,"r":"305(a)","c":17,"en":[["the last chapter ",false],["of",true],[" the book",false]],"ja":"その本の最終章"},{"n":791,"r":"306(a)","c":17,"en":[["a cup ",false],["of",true],[" tea",false]],"ja":"1杯の紅茶"},{"n":792,"r":"306(d)","c":17,"en":[["the invention ",false],["of",true],[" the computer",false]],"ja":"コンピューターの発明"},{"n":793,"r":"306(g)","c":17,"en":[["a man ",false],["of",true],[" courage",false]],"ja":"勇敢な男性"},{"n":794,"r":"306(j)","c":17,"en":[["It's so kind ",false],["of",true],[" you to help me.",false]],"ja":"手伝ってくださるなんて、あなたはとてもご親切な方ですね。"},{"n":795,"r":"306(o)","c":17,"en":[["Many students are ",false],["afraid of",true],[" making mistakes.",false]],"ja":"多くの生徒は間違うことを恐れている。"},{"n":796,"r":"306(q)","c":17,"en":[["The man ",false],["robbed",true],[" him ",false],["of",true],[" all his money.",false]],"ja":"その男は彼からあり金すべてを奪った。"},{"n":797,"r":"306(v)","c":17,"en":[["Put your homework ",false],["on",true],[" my desk.",false]],"ja":"宿題は、私の机の上に置いてください。"},{"n":798,"r":"307(a)","c":17,"en":[["My school is ",false],["on",true],[" the Yamanote line.",false]],"ja":"僕の学校は山手線沿線にある。"},{"n":799,"r":"307(f)","c":17,"en":[["He went to Vietnam ",false],["on",true],[" business.",false]],"ja":"彼は仕事でベトナムに行った。"},{"n":800,"r":"307(h)","c":17,"en":[["Can you imagine the enormous pressure ",false],["on",true],[" politicians?",false]],"ja":"政治家にかかる非常に大きなプレッシャーをあなたは想像できますか。"},{"n":801,"r":"307(i)","c":17,"en":[["Spiders live ",false],["on",true],[" flies.",false]],"ja":"クモはハエを食べて生きている。"},{"n":802,"r":"307(k)","c":17,"en":[["Our school motto can be seen ",false],["over",true],[" the main entrance.",false]],"ja":"我が校の校訓は正面玄関の上で見ることができる。"},{"n":803,"r":"308(a)","c":17,"en":[["Put the cover ",false],["over",true],[" the projector.",false]],"ja":"プロジェクターにカバーをかけておいてください。"},{"n":804,"r":"308(e)","c":17,"en":[["The car went ",false],["through",true],[" the tunnel.",false]],"ja":"その車はトンネルを通っていった。"},{"n":805,"r":"309(a)","c":17,"en":[["We prepared for the school festival all ",false],["through",true],[" the night.",false]],"ja":"私たちは夜通しで学園祭の準備をした。"},{"n":806,"r":"309(d)","c":17,"en":[["He got ",false],["through",true],[" the difficult exam successfully.",false]],"ja":"彼はその難しい試験をうまくやりとげた。"},{"n":807,"r":"309(e)","c":17,"en":[["I went ",false],["to",true],[" the ball game with my dad.",false]],"ja":"私は父と野球の試合を見にいった。"},{"n":808,"r":"310(a)","c":17,"en":[["I saw Mayu heading ",false],["towards",true],[" the library.",false]],"ja":"マユが図書館に向かっているところを私は見た。"},{"n":809,"r":"312(a)","c":17,"en":[["I found my cell phone ",false],["under",true],[" my school bag.",false]],"ja":"私は自分の携帯電話を学校かばんの下で見つけた。"},{"n":810,"r":"312(c)","c":17,"en":[["I was lucky to study ",false],["under",true],[" very good professors.",false]],"ja":"幸運にも、私はとても優れた教授陣のもとで学ぶことができた。"},{"n":811,"r":"312(e)","c":17,"en":[["Our new school gym is now ",false],["under",true],[" construction.",false]],"ja":"学校の新しい体育館は今、工事中です。"},{"n":812,"r":"313(a)","c":17,"en":[["Come and have lunch ",false],["with",true],[" us.",false]],"ja":"こっちに来て私たちとランチを食べようよ。"},{"n":813,"r":"313(e)","c":17,"en":[["Red wine improves ",false],["with",true],[" age.",false]],"ja":"赤ワインは年月とともに上質になっていく。"},{"n":814,"r":"313(g)","c":17,"en":[["I ate the fish ",false],["with",true],[" chopsticks.",false]],"ja":"私はその魚をはしで食べた。"},{"n":815,"r":"313(j)","c":17,"en":[["I was in bed ",false],["with",true],[" the flu.",false]],"ja":"私はインフルエンザで寝込んでいた。"},{"n":816,"r":"314(a)","c":17,"en":[["If you're not here ",false],["within",true],[" 5 minutes, I'm leaving.",false]],"ja":"もしあなたが5分以内に来なければ、私は帰ります。"},{"n":817,"r":"315(a)","c":17,"en":[["I can't believe they went to karaoke ",false],["without",true],[" me.",false]],"ja":"彼らが私抜きでカラオケに行ったなんて信じられない。"},{"n":818,"r":"316(a)","c":18,"en":[["Jane ",false],["and",true],[" Nancy are best friends.",false]],"ja":"ジェーンとナンシーは親友だ。"},{"n":819,"r":"316(b)","c":18,"en":[["I made a sandwich ",false],["and",true],[" ate it quickly.",false]],"ja":"私はサンドイッチを作ってサッと食べた。"},{"n":820,"r":"316(c)","c":18,"en":[["It started to rain hard ",false],["and",true],[" we got wet.",false]],"ja":"土砂降りになり、私たちは濡れてしまった。"},{"n":821,"r":"317","c":18,"en":[["I didn't use sun cream, ",false],["so",true],[" I got burned.",false]],"ja":"私は日焼け止めクリームを使わなかったので、日焼けしてしまった。"},{"n":822,"r":"318(a)","c":18,"en":[["I like my new teacher ",false],["but",true],[" hate his jokes.",false]],"ja":"新任の先生は好きだけど、彼の言う冗談はごめんだ。"},{"n":823,"r":"318(b)","c":18,"en":[["She never studies ",false],["but",true],[" always easily passes the tests!",false]],"ja":"彼女はまったく勉強しないが、テストではいつも簡単に合格するんだ！"},{"n":824,"r":"319(a)","c":18,"en":[["You can pay in cash, ",false],["or",true],[" you can use a credit card.",false]],"ja":"現金で支払うことも、あるいはクレジットカードを使うこともできます。"},{"n":825,"r":"319(b)","c":18,"en":[["Which color do you want, red ",false],["or",true],[" blue?",false]],"ja":"どちらの色がいいですか、赤それとも青？"},{"n":826,"r":"319(c)","c":18,"en":[["Thirty ",false],["or",true],[" forty people attended the presentation.",false]],"ja":"30人か40人がそのプレゼンテーションに参加しました。"},{"n":827,"r":"320(a)","c":18,"en":[["If",true],[" you wait a few minutes, I'll give you a ride.",false]],"ja":"少し待ってくれれば、車に乗せていってあげますよ。"},{"n":828,"r":"320(b)","c":18,"en":[["I know I can win ",false],["if",true],[" I play my best.",false]],"ja":"ベストを尽くせば私は勝てるとわかっている。"},{"n":829,"r":"321(a)","c":18,"en":[["He asked me ",false],["if[whether]",true],[" I have time to talk.",false]],"ja":"彼は私に話をする時間があるか尋ねてきた。"},{"n":830,"r":"322(a)","c":18,"en":[["I don't care ",false],["if [whether]",true],[" she dances with my boyfriend.",false]],"ja":"私は彼女が私のボーイフレンドとダンスをしても気にしません。"},{"n":831,"r":"323(a)","c":18,"en":[["Unless",true],[" something unexpected happens, the plan will remain unchanged.",false]],"ja":"何か不測の事態が起こらない限り、計画は変更しません。"},{"n":832,"r":"323(b)","c":18,"en":[["Bring an umbrella with you just ",false],["in case",true],[" it rains.",false]],"ja":"雨が降るといけないから、傘を持っていきなさい。"},{"n":833,"r":"323(c)","c":18,"en":[["As long as",true],[" you don't do anything stupid, you'll be fine.",false]],"ja":"あなたがつまらないことをしない限り、だいじょうぶですよ。"},{"n":834,"r":"323(d)","c":18,"en":[["As far as",true],[" I know, it will rain tomorrow.",false]],"ja":"私が知っている限り、明日は雨が降るよ。"},{"n":835,"r":"324(a)","c":18,"en":[["Because",true],[" I didn't practice, I didn't play well.",false]],"ja":"私は練習しなかったので、上手にプレーできなかった。（because）"},{"n":836,"r":"324(b)","c":18,"en":[["Since",true],[" I didn't practice, I didn't play well.",false]],"ja":"私は練習しなかったので、上手にプレーできなかった。（since）"},{"n":837,"r":"324(c)","c":18,"en":[["As",true],[" I didn't practice, I didn't play well.",false]],"ja":"私は練習しなかったので、上手にプレーできなかった。（as）"},{"n":838,"r":"325(a)","c":18,"en":[["She stayed at work late ",false],["so (that)",true],[" she could complete the report.",false]],"ja":"彼女はレポートを完成できるよう遅くまで残業した。"},{"n":839,"r":"325(b)","c":18,"en":[["Please come early ",false],["in order that",true],[" you can get a good seat.",false]],"ja":"よい席を取れるように、早めに来てください。"},{"n":840,"r":"326(a)","c":18,"en":[["Although[Though]",true],[" he was injured, he kept on playing.",false]],"ja":"彼はケガをしていたが、プレーを続けた。"},{"n":841,"r":"326(b)","c":18,"en":[["Colin is a hard worker. He can be a bit cold, ",false],["though",true],[".",false]],"ja":"コリンは働き者だ。少しよそよそしいところもあるけどね。"},{"n":842,"r":"327(a)","c":18,"en":[["I support the Giants, ",false],["while",true],[" my girlfriend is a Hanshin Tigers fan.",false]],"ja":"僕はジャイアンツのファンで、一方、僕のガールフレンドは阪神タイガースのファンなんだ。"},{"n":843,"r":"327(b)","c":18,"en":[["The old system was complicated, ",false],["whereas",true],[" the new system is very simple.",false]],"ja":"旧システムは複雑だったのに対し、新システムはとてもシンプルだ。"},{"n":844,"r":"328(a)","c":18,"en":[["When",true],[" I opened the door, a cat ran out.",false]],"ja":"私がドアを開けたとき、猫が飛び出してきた。"},{"n":845,"r":"328(b)","c":18,"en":[["I get nervous ",false],["when",true],[" I talk to her.",false]],"ja":"私は彼女と話すときには緊張する。"},{"n":846,"r":"329(a)","c":18,"en":[["Wait here ",false],["while",true],[" I buy the tickets.",false]],"ja":"私がチケットを買う間、ここで待っていてね。"},{"n":847,"r":"329(b)","c":18,"en":[["Be quiet ",false],["while",true],[" you take the test.",false]],"ja":"テストを受けている間は静かにしていなさい。"},{"n":848,"r":"330(a)","c":18,"en":[["I've felt much better ",false],["since",true],[" we had that talk. Thank you!",false]],"ja":"君とああして話してからずいぶん気分がよくなったよ。ありがとう！"},{"n":849,"r":"331(a)","c":18,"en":[["The phone rang ",false],["as",true],[" I was leaving the house.",false]],"ja":"私が家を出ようとしていたときに電話が鳴った。"},{"n":850,"r":"331(b)","c":18,"en":[["As",true],[" time passed, she felt better.",false]],"ja":"時間が経つにつれて彼女は気分がよくなってきた。"},{"n":851,"r":"331(c)","c":18,"en":[["As",true],[" it was a sunny day, we went to the beach.",false]],"ja":"晴れの日だったので、私たちはビーチに出かけた。"},{"n":852,"r":"332(a)","c":18,"en":[["As",true],[" your doctor, I recommend that you go on a diet.",false]],"ja":"あなたの主治医としては、あなたがダイエットするよう勧めます。"},{"n":853,"r":"332(b)","c":18,"en":[["I view the study abroad program ",false],["as",true],[" a great challenge.",false]],"ja":"私はその留学プログラムを大きな挑戦だと見ている。"},{"n":854,"r":"332(c)","c":18,"en":[["Do ",false],["as",true],[" I say.",false]],"ja":"私が言うとおりにしなさい。"},{"n":855,"r":"332(d)","c":18,"en":[["I paid my debts, ",false],["as",true],[" agreed.",false]],"ja":"私は合意したとおりに借金を返した。"},{"n":856,"r":"332(e)","c":18,"en":[["As",true],[" you know, it's Tom's birthday next week.",false]],"ja":"ご存じのように、来週はトムの誕生日です。"},{"n":857,"r":"333(a)","c":18,"en":[["I'll go to the bathroom ",false],["before",true],[" we leave.",false]],"ja":"私たちが出発する前に、私はトイレに行っておきます。"},{"n":858,"r":"333(b)","c":18,"en":[["I couldn't move ",false],["after",true],[" I had spent 6 hours planting rice.",false]],"ja":"田植えを6時間やったあと、私は動けなかった。"},{"n":859,"r":"333(c)","c":18,"en":[["I felt sick ",false],["as soon as",true],[" I got into the boat.",false]],"ja":"ボートに乗ったらすぐに私は気分が悪くなった。"},{"n":860,"r":"333(d)","c":18,"en":[["Once",true],[" she makes a few friends, she'll be fine.",false]],"ja":"何人か友だちができれば、彼女はだいじょうぶだ。"}]}</script>
+<script>
+(function () {
+  'use strict';
+  var DATA = JSON.parse(document.getElementById('data').textContent);
+  var ITEMS = DATA.items, CHAPS = DATA.chapters;
+  var BYN = new Map(ITEMS.map(function (i) { return [i.n, i]; }));
+  var CHN = new Map(CHAPS.map(function (c) { return [c.id, c.name]; }));
+  ITEMS.forEach(function (i) {
+    i.k = i.en.some(function (s) { return s[1]; });
+    i.plain = i.en.map(function (s) { return s[0]; }).join('');
+  });
+  var MIN = ITEMS[0].n, MAX = ITEMS[ITEMS.length - 1].n;
+  var KEY = 'ansho-reibun-477-860/v1';
+  var LABEL = { done: '定着', learn: '練習中', weak: '苦手', 'new': '未着手' };
+  var $ = function (id) { return document.getElementById(id); };
+  var el = function (tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  };
+
+  /* ---------- state & storage ---------- */
+  var rec = {}; // no -> [box, wrong, right, lastTs]
+  var sm = {}; // no -> number of misses recorded on the sheet view
+  var prefs = { mode: 'ja2en', chapters: CHAPS.map(function (c) { return c.id; }), from: MIN, to: MAX, target: 'all', order: 'smart', count: '20' };
+  var storageOK = true;
+
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (raw) {
+        var o = JSON.parse(raw);
+        if (o && typeof o === 'object') {
+          if (o.rec && typeof o.rec === 'object') rec = o.rec;
+          if (o.sm && typeof o.sm === 'object') sm = o.sm;
+          if (o.prefs && typeof o.prefs === 'object') Object.assign(prefs, o.prefs);
+        }
+      }
+      localStorage.setItem(KEY + '.t', '1');
+      localStorage.removeItem(KEY + '.t');
+    } catch (e) { storageOK = false; }
+    if (!storageOK) $('warn').hidden = false;
+    if (['ja2en', 'cloze'].indexOf(prefs.mode) < 0) prefs.mode = 'ja2en';
+    if (['all', 'notdone', 'weak', 'new'].indexOf(prefs.target) < 0) prefs.target = 'all';
+    if (['smart', 'num', 'rand'].indexOf(prefs.order) < 0) prefs.order = 'smart';
+    if (['10', '20', '50', 'all'].indexOf(String(prefs.count)) < 0) prefs.count = '20';
+    prefs.count = String(prefs.count);
+    var ids = CHAPS.map(function (c) { return c.id; });
+    prefs.chapters = (Array.isArray(prefs.chapters) ? prefs.chapters : []).filter(function (c) { return ids.indexOf(c) >= 0; });
+    if (!prefs.chapters.length) prefs.chapters = ids;
+    if (!isFinite(prefs.from)) prefs.from = MIN;
+    if (!isFinite(prefs.to)) prefs.to = MAX;
+  }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify({ rec: rec, prefs: prefs, sm: sm })); }
+    catch (e) { storageOK = false; $('warn').hidden = false; }
+  }
+  function R(n) { var r = rec[n]; return Array.isArray(r) ? r : null; }
+  function stat(n) {
+    var r = R(n);
+    if (!r) return 'new';
+    var tries = (r[1] | 0) + (r[2] | 0);
+    if (!tries) return 'new';
+    if ((r[0] | 0) <= 0) return 'weak';
+    if ((r[0] | 0) < 3) return 'learn';
+    return 'done';
+  }
+  function applyAnswer(n, ok) {
+    var old = R(n);
+    var r = old ? old.slice() : [0, 0, 0, 0];
+    if (ok) { r[0] = Math.min(4, (r[0] | 0) + 1); r[2] = (r[2] | 0) + 1; }
+    else { r[0] = 0; r[1] = (r[1] | 0) + 1; }
+    r[3] = Date.now();
+    rec[n] = r;
+  }
+  function shuffle(a) {
+    a = a.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function counts(list) {
+    var c = { done: 0, learn: 0, weak: 0, 'new': 0 };
+    (list || ITEMS).forEach(function (i) { c[stat(i.n)]++; });
+    return c;
+  }
+
+  /* ---------- shared builders ---------- */
+  function enNode(it, mode) {
+    var span = document.createElement('span');
+    it.en.forEach(function (seg) {
+      if (seg[1]) {
+        var k = el('span', 'k ' + (mode === 'blank' ? 'blank' : 'open'), seg[0]);
+        span.append(k);
+      } else {
+        span.append(document.createTextNode(seg[0]));
+      }
+    });
+    return span;
+  }
+  function pill(n) {
+    var s = stat(n), r = R(n);
+    var p = el('span', 'pill s-' + s);
+    p.append(el('i', 'dot'), document.createTextNode(LABEL[s]));
+    if (r && (r[1] | 0) > 0) {
+      var wc = el('span', 'wc', '×' + (r[1] | 0));
+      wc.title = 'まちがえた回数';
+      p.append(wc);
+    }
+    return p;
+  }
+  function buildOpts(box, name, type, list, isOn, onChange) {
+    box.textContent = '';
+    list.forEach(function (o) {
+      var l = el('label', 'opt');
+      var i = document.createElement('input');
+      i.type = type; i.name = name; i.value = String(o[0]); i.checked = isOn(o[0]);
+      i.addEventListener('change', onChange);
+      var s = document.createElement('span');
+      s.append(document.createTextNode(o[1]));
+      if (o[2]) s.append(el('small', null, o[2]));
+      l.append(i, s);
+      box.append(l);
+    });
+  }
+  function speak(text) {
+    try {
+      var s = window.speechSynthesis;
+      if (!s) return;
+      s.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-US'; u.rate = 0.9;
+      s.speak(u);
+    } catch (e) { /* optional feature */ }
+  }
+
+  /* ---------- views ---------- */
+  var view = 'study';
+  function show(name) {
+    view = name;
+    ['study', 'quiz', 'result', 'sheet', 'list'].forEach(function (v) { $('v-' + v).hidden = (v !== name); });
+    $('hdr').hidden = (name === 'quiz');
+    $('tabs').hidden = (name === 'quiz' || name === 'result');
+    document.querySelectorAll('.tab').forEach(function (t) {
+      t.setAttribute('aria-selected', t.dataset.tab === name ? 'true' : 'false');
+    });
+    if (name === 'study') { renderSummary(); buildSetup(); updatePool(); }
+    if (name === 'list') { renderList(); }
+    if (name === 'sheet') { renderSheet(); }
+    try { window.scrollTo(0, 0); } catch (e) { /* ignore */ }
+  }
+
+  /* ---------- study view ---------- */
+  function renderSummary() {
+    var c = counts();
+    var bar = $('bar'), leg = $('legend');
+    bar.textContent = ''; leg.textContent = '';
+    ['done', 'learn', 'weak', 'new'].forEach(function (k) {
+      var seg = el('i', 's-' + k);
+      seg.style.width = (c[k] / ITEMS.length * 100) + '%';
+      bar.append(seg);
+      var li = el('li', 's-' + k);
+      li.append(el('i', 'dot'), document.createTextNode(LABEL[k] + ' '), el('b', null, String(c[k])));
+      leg.append(li);
+    });
+  }
+  function buildSetup() {
+    var f = $('setup');
+    buildOpts($('o-mode'), 'mode', 'radio', [
+      ['ja2en', '和文英訳', '日本語を見て英文を言う'],
+      ['cloze', '赤シート穴埋め', '太字をかくした英文を埋める']
+    ], function (v) { return prefs.mode === v; }, onSetup);
+    buildOpts($('o-chap'), 'chap', 'checkbox', CHAPS.map(function (c) {
+      var sub = ITEMS.filter(function (i) { return i.c === c.id; });
+      var d = counts(sub).done;
+      return [c.id, c.id + ' ' + c.name, 'No.' + sub[0].n + '–' + sub[sub.length - 1].n + ' ・ 定着 ' + d + '/' + sub.length];
+    }), function (v) { return prefs.chapters.indexOf(v) >= 0; }, onSetup);
+    buildOpts($('o-target'), 'target', 'radio', [
+      ['all', 'すべて'], ['notdone', '定着していないもの'], ['weak', '苦手だけ'], ['new', 'まだ出していないもの']
+    ], function (v) { return prefs.target === v; }, onSetup);
+    buildOpts($('o-order'), 'order', 'radio', [
+      ['smart', 'おすすめ順', '苦手→練習中→未着手'], ['num', '番号順'], ['rand', 'ランダム']
+    ], function (v) { return prefs.order === v; }, onSetup);
+    buildOpts($('o-count'), 'count', 'radio', [
+      ['10', '10問'], ['20', '20問'], ['50', '50問'], ['all', '全部']
+    ], function (v) { return prefs.count === v; }, onSetup);
+    f.elements['from'].value = prefs.from;
+    f.elements['to'].value = prefs.to;
+  }
+  function readPrefs() {
+    var f = $('setup');
+    prefs.mode = f.elements['mode'].value || prefs.mode;
+    prefs.target = f.elements['target'].value || prefs.target;
+    prefs.order = f.elements['order'].value || prefs.order;
+    prefs.count = f.elements['count'].value || prefs.count;
+    prefs.chapters = Array.prototype.map.call(f.querySelectorAll('input[name="chap"]:checked'), function (i) { return Number(i.value); });
+    var a = parseInt(f.elements['from'].value, 10), b = parseInt(f.elements['to'].value, 10);
+    prefs.from = isFinite(a) ? a : MIN;
+    prefs.to = isFinite(b) ? b : MAX;
+  }
+  function pool(ignoreMode, forceTarget) {
+    var target = forceTarget || prefs.target;
+    var lo = Math.min(prefs.from, prefs.to), hi = Math.max(prefs.from, prefs.to);
+    return ITEMS.filter(function (it) {
+      if (prefs.chapters.indexOf(it.c) < 0) return false;
+      if (it.n < lo || it.n > hi) return false;
+      if (!ignoreMode && prefs.mode === 'cloze' && !it.k) return false;
+      var s = stat(it.n);
+      if (target === 'notdone' && s === 'done') return false;
+      if (target === 'weak' && s !== 'weak') return false;
+      if (target === 'new' && s !== 'new') return false;
+      return true;
+    });
+  }
+  function ordered(list) {
+    if (prefs.order === 'num') return list.slice().sort(function (a, b) { return a.n - b.n; });
+    if (prefs.order === 'rand') return shuffle(list);
+    var g = { weak: [], learn: [], 'new': [], done: [] };
+    list.forEach(function (it) { g[stat(it.n)].push(it); });
+    var w = function (it) { return (R(it.n) || [0, 0])[1] | 0; };
+    var bx = function (it) { return (R(it.n) || [0])[0] | 0; };
+    var ts = function (it) { return (R(it.n) || [0, 0, 0, 0])[3] || 0; };
+    g.weak = shuffle(g.weak).sort(function (a, b) { return w(b) - w(a); });
+    g.learn.sort(function (a, b) { return bx(a) - bx(b) || ts(a) - ts(b); });
+    g['new'].sort(function (a, b) { return a.n - b.n; });
+    g.done.sort(function (a, b) { return ts(a) - ts(b); });
+    return g.weak.concat(g.learn, g['new'], g.done);
+  }
+  function makeQueue() {
+    var q = ordered(pool(false));
+    if (prefs.count !== 'all') q = q.slice(0, Number(prefs.count));
+    return q;
+  }
+  function updatePool() {
+    var n = pool(false).length;
+    var all = pool(true).length;
+    var p = $('pool');
+    p.textContent = '';
+    p.append(document.createTextNode('対象 '), el('b', null, String(n)), document.createTextNode('問'));
+    if (prefs.mode === 'cloze' && all > n) {
+      p.append(document.createTextNode('（太字のない' + (all - n) + '問は穴埋めに出ません）'));
+    }
+    var take = prefs.count === 'all' ? n : Math.min(n, Number(prefs.count));
+    $('start').disabled = n === 0;
+    $('start').textContent = n === 0 ? '対象がありません' : 'はじめる（' + take + '問）';
+    var nn = pool(false, 'new').length;
+    var nb = $('start-new');
+    nb.disabled = nn === 0;
+    nb.textContent = nn === 0 ? '未出題の問題はありません' : 'まだ出していない問題を出す（' + (prefs.count === 'all' ? nn : Math.min(nn, Number(prefs.count))) + '問）';
+  }
+  function onSetup() { readPrefs(); save(); updatePool(); }
+
+  /* ---------- quiz ---------- */
+  var Q = null;
+  function startSession(items) {
+    Q = { queue: items.slice(), total: items.length, done: 0, mode: prefs.mode, first: new Map(), wrongs: 0, last: null, revealed: false };
+    show('quiz');
+    renderCard();
+  }
+  function renderCard() {
+    var it = Q.queue[0];
+    Q.revealed = false;
+    $('q-count').textContent = Q.done + ' / ' + Q.total;
+    $('q-prog').style.width = (Q.done / Q.total * 100) + '%';
+    $('q-undo').disabled = !Q.last;
+    var meta = $('q-meta');
+    meta.textContent = '';
+    meta.append(el('span', 'no', 'No.' + it.n), el('span', null, '例文' + it.r), el('span', null, CHN.get(it.c)), pill(it.n));
+    var main = $('q-main');
+    main.textContent = '';
+    if (Q.mode === 'ja2en') {
+      main.append(el('div', 'q-ja', it.ja));
+      main.append(el('div', 'ph', '英文を思い出して、声に出すか紙に書いてから「答えを見る」を押します。'));
+    } else {
+      var en = el('div', 'en');
+      en.append(enNode(it, 'blank'));
+      main.append(en);
+      main.append(el('div', 'ja-sub', it.ja));
+    }
+    $('q-reveal').hidden = false;
+    $('q-judge').hidden = true;
+    try { window.scrollTo(0, 0); } catch (e) { /* ignore */ }
+  }
+  function reveal() {
+    if (!Q || Q.revealed) return;
+    Q.revealed = true;
+    var it = Q.queue[0], main = $('q-main');
+    if (Q.mode === 'ja2en') {
+      var ph = main.querySelector('.ph');
+      var en = el('div', 'en');
+      en.append(enNode(it, 'open'));
+      if (ph) ph.replaceWith(en); else main.append(en);
+    } else {
+      main.querySelectorAll('.k').forEach(function (k) { k.classList.remove('blank'); k.classList.add('open'); });
+    }
+    if (window.speechSynthesis) {
+      var tools = el('div', 'tools');
+      var b = el('button', 'small-btn', '音声で聞く');
+      b.type = 'button';
+      b.addEventListener('click', function () { speak(it.plain); });
+      tools.append(b);
+      main.append(tools);
+    }
+    $('q-reveal').hidden = true;
+    $('q-judge').hidden = false;
+  }
+  function answer(ok) {
+    if (!Q || !Q.revealed) return;
+    var it = Q.queue[0];
+    Q.last = { n: it.n, prevRec: R(it.n) ? R(it.n).slice() : null, queue: Q.queue.slice(), done: Q.done, wrongs: Q.wrongs, hadFirst: Q.first.has(it.n), first: Q.first.get(it.n) };
+    if (!Q.first.has(it.n)) Q.first.set(it.n, ok);
+    applyAnswer(it.n, ok);
+    save();
+    Q.queue.shift();
+    if (ok) { Q.done++; }
+    else { Q.wrongs++; Q.queue.splice(Math.min(3, Q.queue.length), 0, it); }
+    if (!Q.queue.length) showResult(); else renderCard();
+  }
+  function undo() {
+    if (!Q || !Q.last) return;
+    var l = Q.last;
+    if (l.prevRec) rec[l.n] = l.prevRec; else delete rec[l.n];
+    save();
+    Q.queue = l.queue; Q.done = l.done; Q.wrongs = l.wrongs;
+    if (l.hadFirst) Q.first.set(l.n, l.first); else Q.first.delete(l.n);
+    Q.last = null;
+    renderCard();
+  }
+  function showResult() {
+    var entries = Array.from(Q.first.entries());
+    var right = entries.filter(function (e) { return e[1]; }).length;
+    var missed = entries.filter(function (e) { return !e[1]; }).map(function (e) { return BYN.get(e[0]); });
+    Q.missed = missed;
+    var st = $('r-stats');
+    st.textContent = '';
+    var add = function (v, label) {
+      var d = el('div', 'stat');
+      d.append(el('b', null, v), el('span', null, label));
+      st.append(d);
+    };
+    add(right + ' / ' + Q.total, '一回目であってた');
+    add(String(Q.wrongs), 'まちがえた回数');
+    add(counts().done + ' / ' + ITEMS.length, '定着した例文（全体）');
+    var box = $('r-missed');
+    box.textContent = '';
+    missed.forEach(function (it) { box.append(makeRow(it, { sheet: false })); });
+    $('r-missed-card').hidden = missed.length === 0;
+    $('r-retry').hidden = missed.length === 0;
+    show('result');
+  }
+
+  /* ---------- list ---------- */
+  var LS = { chap: 'all', stat: 'all', q: '', sheet: false, hideEn: false, hideJa: false };
+  function makeRow(it, o) {
+    var row = el('div', 'row');
+    row.append(el('div', 'no', String(it.n)));
+    var body = el('div', 'body');
+    var en = el('div', 'en');
+    en.append(enNode(it, o.sheet ? 'blank' : 'open'));
+    body.append(en, el('div', 'ja', it.ja));
+    var meta = el('div', 'rmeta');
+    meta.append(el('span', null, '例文' + it.r), pill(it.n));
+    body.append(meta);
+    row.append(body);
+    return row;
+  }
+  function renderList() {
+    var rows = $('rows');
+    rows.textContent = '';
+    rows.classList.toggle('hide-en', LS.hideEn);
+    rows.classList.toggle('hide-ja', LS.hideJa);
+    var q = LS.q.trim().toLowerCase();
+    var list = ITEMS.filter(function (it) {
+      if (LS.chap !== 'all' && it.c !== Number(LS.chap)) return false;
+      if (LS.stat !== 'all' && stat(it.n) !== LS.stat) return false;
+      if (q) {
+        var hit = String(it.n).indexOf(q) === 0 || it.plain.toLowerCase().indexOf(q) >= 0 || it.ja.indexOf(q) >= 0 || it.r.toLowerCase().indexOf(q) >= 0;
+        if (!hit) return false;
+      }
+      return true;
+    });
+    $('f-info').textContent = list.length + '問を表示';
+    var frag = document.createDocumentFragment(), lastC = null;
+    list.forEach(function (it) {
+      if (it.c !== lastC) {
+        lastC = it.c;
+        frag.append(el('div', 'chap', 'Chapter ' + it.c + ' ' + CHN.get(it.c)));
+      }
+      frag.append(makeRow(it, { sheet: LS.sheet }));
+    });
+    rows.append(frag);
+  }
+  function buildListFilters() {
+    var sel = $('f-chap');
+    sel.textContent = '';
+    var all = el('option', null, 'すべての章'); all.value = 'all'; sel.append(all);
+    CHAPS.forEach(function (c) { var o = el('option', null, c.id + ' ' + c.name); o.value = String(c.id); sel.append(o); });
+    buildOpts($('f-stat'), 'fstat', 'radio', [
+      ['all', 'すべて'], ['weak', '苦手'], ['learn', '練習中'], ['done', '定着'], ['new', '未着手']
+    ], function (v) { return LS.stat === v; }, function (e) { LS.stat = e.target.value; renderList(); });
+  }
+
+  /* ---------- sheet (red-sheet) view ---------- */
+  var SS = { mode: 'bold', chap: 'all', from: MIN, to: MAX, order: 'num', only: false, hidden: true };
+  function sheetList() {
+    var lo = Math.min(SS.from, SS.to), hi = Math.max(SS.from, SS.to);
+    var list = ITEMS.filter(function (it) {
+      if (SS.chap !== 'all' && it.c !== Number(SS.chap)) return false;
+      if (it.n < lo || it.n > hi) return false;
+      if (SS.mode === 'bold' && !it.k) return false;
+      if (SS.only && !(sm[it.n] > 0)) return false;
+      return true;
+    });
+    if (SS.order === 'miss') list.sort(function (a, b) { return (sm[b.n] | 0) - (sm[a.n] | 0) || a.n - b.n; });
+    return list;
+  }
+  function missBtns(it) {
+    var w = el('span', 'mbtns');
+    var n = sm[it.n] | 0;
+    var b = el('button', 'small-btn miss-btn' + (n ? ' has' : ''));
+    b.type = 'button'; b.dataset.n = String(it.n);
+    b.append(document.createTextNode('ミス '), el('b', null, String(n)));
+    var m = el('button', 'small-btn miss-minus', '−');
+    m.type = 'button'; m.dataset.n = String(it.n); m.setAttribute('aria-label', 'ミスを1つ減らす'); m.disabled = n === 0;
+    w.append(b, m);
+    return w;
+  }
+  function sheetRow(it) {
+    var row = el('div', 'row srow');
+    row.append(el('div', 'no', String(it.n)));
+    var body = el('div', 'body');
+    var en = el('div', 'en');
+    var ja = el('div', 'ja', it.ja);
+    if (SS.mode === 'bold') {
+      en.append(enNode(it, SS.hidden ? 'blank' : 'open'));
+    } else if (SS.mode === 'en') {
+      en.append(enNode(it, 'open'));
+      en.className = 'en cv' + (SS.hidden ? ' hid' : '');
+    } else {
+      en.append(enNode(it, 'open'));
+      ja.className = 'ja cv' + (SS.hidden ? ' hid' : '');
+    }
+    body.append(en, ja);
+    var meta = el('div', 'rmeta');
+    meta.append(el('span', null, '例文' + it.r), missBtns(it));
+    body.append(meta);
+    row.append(body);
+    return row;
+  }
+  function renderSheet() {
+    var rows = $('s-rows');
+    rows.textContent = '';
+    var list = sheetList();
+    var total = 0, kinds = 0;
+    ITEMS.forEach(function (it) { var v = sm[it.n] | 0; if (v > 0) { total += v; kinds++; } });
+    $('s-info').textContent = list.length + '問を表示 ・ ミス記録 ' + kinds + '問（のべ' + total + '回）' + (SS.mode === 'bold' ? ' ・ 太字のない例文は出ません' : '');
+    var frag = document.createDocumentFragment(), lastC = null;
+    list.forEach(function (it) {
+      if (SS.order === 'num' && it.c !== lastC) {
+        lastC = it.c;
+        frag.append(el('div', 'chap', 'Chapter ' + it.c + ' ' + CHN.get(it.c)));
+      }
+      frag.append(sheetRow(it));
+    });
+    rows.append(frag);
+  }
+  function wireSheet() {
+    buildOpts($('s-mode'), 'smode', 'radio', [
+      ['bold', '太字（赤シート）', '太字の部分をかくす'],
+      ['en', '英文ぜんぶ', '和訳だけ見て思い出す'],
+      ['ja', '和訳', '英文を見て意味を思い出す']
+    ], function (v) { return SS.mode === v; }, function (e) { SS.mode = e.target.value; SS.hidden = true; renderSheet(); });
+    var sel = $('s-chap');
+    var all = el('option', null, 'すべての章'); all.value = 'all'; sel.append(all);
+    CHAPS.forEach(function (c) { var o = el('option', null, c.id + ' ' + c.name); o.value = String(c.id); sel.append(o); });
+    $('s-from').value = SS.from; $('s-to').value = SS.to;
+    sel.addEventListener('change', function (e) { SS.chap = e.target.value; SS.hidden = true; renderSheet(); });
+    $('s-order').addEventListener('change', function (e) { SS.order = e.target.value; renderSheet(); });
+    $('s-only').addEventListener('change', function (e) { SS.only = e.target.checked; renderSheet(); });
+    var range = function () {
+      var a = parseInt($('s-from').value, 10), b = parseInt($('s-to').value, 10);
+      SS.from = isFinite(a) ? a : MIN; SS.to = isFinite(b) ? b : MAX; SS.hidden = true; renderSheet();
+    };
+    $('s-from').addEventListener('input', range);
+    $('s-to').addEventListener('input', range);
+    $('s-hideall').addEventListener('click', function () { SS.hidden = true; renderSheet(); });
+    $('s-showall').addEventListener('click', function () { SS.hidden = false; renderSheet(); });
+    $('s-rows').addEventListener('click', function (e) {
+      var t = e.target;
+      if (!t.closest) return;
+      var mb = t.closest('.miss-btn'), mm = t.closest('.miss-minus');
+      if (mb || mm) {
+        var n = Number((mb || mm).dataset.n);
+        sm[n] = Math.max(0, (sm[n] | 0) + (mb ? 1 : -1));
+        if (!sm[n]) delete sm[n];
+        save();
+        var meta = (mb || mm).closest('.rmeta');
+        meta.replaceChild(missBtns(BYN.get(n)), meta.querySelector('.mbtns'));
+        var tot = 0, kinds = 0;
+        ITEMS.forEach(function (it) { var v = sm[it.n] | 0; if (v > 0) { tot += v; kinds++; } });
+        $('s-info').textContent = $('s-info').textContent.replace(/ミス記録 .*?回）/, 'ミス記録 ' + kinds + '問（のべ' + tot + '回）');
+        return;
+      }
+      var k = t.closest('.k');
+      if (k) { k.classList.toggle('blank'); k.classList.toggle('open'); return; }
+      var cv = t.closest('.cv');
+      if (cv) cv.classList.toggle('hid');
+    });
+  }
+
+  /* ---------- backup ---------- */
+  function msg(t) { $('bk-msg').textContent = t; }
+  function backupText() { return JSON.stringify({ v: 1, rec: rec, sm: sm }); }
+  var clearTimer = null;
+
+  /* ---------- events ---------- */
+  function wire() {
+    document.querySelectorAll('.tab').forEach(function (t) {
+      t.addEventListener('click', function () { show(t.dataset.tab); });
+    });
+    $('setup').addEventListener('submit', function (e) {
+      e.preventDefault();
+      readPrefs(); save();
+      var q = makeQueue();
+      if (q.length) startSession(q);
+    });
+    $('start-new').addEventListener('click', function () {
+      readPrefs();
+      var q = pool(false, 'new');
+      q = prefs.order === 'rand' ? shuffle(q) : q.slice().sort(function (a, b) { return a.n - b.n; });
+      if (prefs.count !== 'all') q = q.slice(0, Number(prefs.count));
+      save();
+      if (q.length) startSession(q);
+    });
+    $('n-from').addEventListener('input', onSetup);
+    $('n-to').addEventListener('input', onSetup);
+    $('q-reveal').addEventListener('click', reveal);
+    $('q-ok').addEventListener('click', function () { answer(true); });
+    $('q-no').addEventListener('click', function () { answer(false); });
+    $('q-undo').addEventListener('click', undo);
+    $('q-end').addEventListener('click', function () { show('study'); });
+    $('q-main').addEventListener('click', function (e) {
+      var k = e.target.closest ? e.target.closest('.k') : null;
+      if (k && Q && !Q.revealed) { k.classList.toggle('blank'); k.classList.toggle('open'); }
+    });
+    $('r-back').addEventListener('click', function () { show('study'); });
+    $('r-retry').addEventListener('click', function () { if (Q && Q.missed && Q.missed.length) startSession(shuffle(Q.missed)); });
+    document.addEventListener('keydown', function (e) {
+      if (!Q || view !== 'quiz') return;
+      var t = e.target;
+      if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT')) return;
+      if ((e.key === ' ' || e.key === 'Enter') && !Q.revealed) { e.preventDefault(); reveal(); }
+      else if (e.key === 'ArrowRight' && Q.revealed) { e.preventDefault(); answer(true); }
+      else if (e.key === 'ArrowLeft' && Q.revealed) { e.preventDefault(); answer(false); }
+    });
+
+    $('f-chap').addEventListener('change', function (e) { LS.chap = e.target.value; renderList(); });
+    $('f-q').addEventListener('input', function (e) { LS.q = e.target.value; renderList(); });
+    $('t-sheet').addEventListener('change', function (e) { LS.sheet = e.target.checked; renderList(); });
+    $('t-en').addEventListener('change', function (e) { LS.hideEn = e.target.checked; renderList(); });
+    $('t-ja').addEventListener('change', function (e) { LS.hideJa = e.target.checked; renderList(); });
+    $('rows').addEventListener('click', function (e) {
+      var t = e.target, row = t.closest ? t.closest('.row') : null;
+      if (!row) return;
+      var inEn = t.closest('.en'), inJa = t.closest('.ja');
+      var rows = $('rows');
+      if (inEn && rows.classList.contains('hide-en') && !row.classList.contains('pk-en')) { row.classList.add('pk-en'); return; }
+      if (inJa && rows.classList.contains('hide-ja') && !row.classList.contains('pk-ja')) { row.classList.add('pk-ja'); return; }
+      var k = t.closest('.k');
+      if (k) { k.classList.toggle('blank'); k.classList.toggle('open'); }
+    });
+
+    $('bk-copy').addEventListener('click', function () {
+      var ta = $('bk-text'), text = backupText();
+      ta.value = text;
+      var fallback = function () { ta.focus(); ta.select(); msg('記録を選択しました。コピーして保管してください。'); };
+      try {
+        navigator.clipboard.writeText(text).then(function () { msg('記録をコピーしました。'); }, fallback);
+      } catch (e) { fallback(); }
+    });
+    $('bk-restore').addEventListener('click', function () {
+      try {
+        var o = JSON.parse($('bk-text').value);
+        var src = o && o.rec;
+        if (!src || typeof src !== 'object') throw new Error('bad');
+        var next = {}, n = 0;
+        Object.keys(src).forEach(function (k) {
+          var no = Number(k), r = src[k];
+          if (BYN.has(no) && Array.isArray(r) && r.length === 4 && r.every(function (x) { return typeof x === 'number' && isFinite(x); })) { next[no] = r; n++; }
+        });
+        var nsm = {};
+        if (o.sm && typeof o.sm === 'object') Object.keys(o.sm).forEach(function (k) { var no = Number(k), v = o.sm[k]; if (BYN.has(no) && typeof v === 'number' && v > 0) nsm[no] = Math.floor(v); });
+        rec = next; sm = nsm; save();
+        renderSummary(); buildSetup(); updatePool();
+        msg('復元しました（' + n + '問分）。');
+      } catch (e) { msg('復元できませんでした。コピーした記録をそのまま貼り付けてください。'); }
+    });
+    $('bk-clear').addEventListener('click', function () {
+      var b = $('bk-clear');
+      if (b.dataset.armed !== '1') {
+        b.dataset.armed = '1'; b.textContent = '本当に消す（もう一度押す）';
+        clearTimer = setTimeout(function () { b.dataset.armed = ''; b.textContent = '記録を消す'; }, 5000);
+        return;
+      }
+      clearTimeout(clearTimer);
+      b.dataset.armed = ''; b.textContent = '記録を消す';
+      rec = {}; sm = {}; save();
+      renderSummary(); buildSetup(); updatePool();
+      msg('記録を消しました。');
+    });
+  }
+
+  load();
+  $('total').textContent = String(ITEMS.length);
+  buildListFilters();
+  wire();
+  wireSheet();
+  show('study');
+})();
+</script>
+
+</body></html>
